@@ -27,11 +27,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
-import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -50,8 +47,6 @@ public final class DlgKamar extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private volatile boolean ceksukses = false;
     private String asalform="",ubah_status_kamar=Sequel.cariIsi("select set_jam_minimal.ubah_status_kamar from set_jam_minimal");
 
     /** Creates new form DlgKamar
@@ -118,19 +113,19 @@ public final class DlgKamar extends javax.swing.JDialog {
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
+                        tampil();
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
+                        tampil();
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
+                        tampil();
                     }
                 }
             });
@@ -704,15 +699,11 @@ public final class DlgKamar extends javax.swing.JDialog {
         }else if(TTarif.getText().trim().equals("")){
             Valid.textKosong(TTarif,"Tarif");
         }else{
-            if(Sequel.menyimpantf("kamar","?,?,?,?,?,?","Nomer Bad/Kamar",6,new String[]{
+            Sequel.menyimpan("kamar","?,?,?,?,?,?","Nomer Bad/Kamar",6,new String[]{
                 TKd.getText(),kd_bangsal.getText(),TTarif.getText(),CmbStatus.getSelectedItem().toString(),Kelas.getSelectedItem().toString(),"1"
-            })==true){
-                tabMode.addRow(new Object[]{
-                    false,TKd.getText(),kd_bangsal.getText(),TBangsal.getText(),Kelas.getSelectedItem().toString(),Double.parseDouble(TTarif.getText()),CmbStatus.getSelectedItem().toString()
-                });
-                LCount.setText("" + tabMode.getRowCount());
-                emptTeks();
-            }
+            });
+            tampil();
+            emptTeks();
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -738,11 +729,10 @@ public final class DlgKamar extends javax.swing.JDialog {
         for(i=0;i<tbKamar.getRowCount();i++){ 
             if(tbKamar.getValueAt(i,0).toString().equals("true")){
                 Sequel.mengedit("kamar","kd_kamar='"+tbKamar.getValueAt(i,1).toString()+"'","statusdata='0'");
-                tabMode.removeRow(i);
-                i--;
             }
         } 
-        LCount.setText("" + tabMode.getRowCount());
+        tampil();
+        emptTeks();
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -762,19 +752,12 @@ public final class DlgKamar extends javax.swing.JDialog {
             Valid.textKosong(TTarif,"Tarif");
         }else{
             if(tbKamar.getSelectedRow()>-1){
-                if(Sequel.mengedittf("kamar","kd_kamar=?","kd_bangsal=?,trf_kamar=?,status=?,kelas=?,kd_kamar=?",6,new String[]{
+                Sequel.mengedit("kamar","kd_kamar=?","kd_bangsal=?,trf_kamar=?,status=?,kelas=?,kd_kamar=?",6,new String[]{
                     kd_bangsal.getText(),TTarif.getText(),CmbStatus.getSelectedItem().toString(),Kelas.getSelectedItem().toString(),
                     TKd.getText(),tbKamar.getValueAt(tbKamar.getSelectedRow(),1).toString()
-                })==true){
-                    tbKamar.setValueAt(false,tbKamar.getSelectedRow(),0);
-                    tbKamar.setValueAt(TKd.getText(),tbKamar.getSelectedRow(),1);
-                    tbKamar.setValueAt(kd_bangsal.getText(),tbKamar.getSelectedRow(),2);
-                    tbKamar.setValueAt(TBangsal.getText(),tbKamar.getSelectedRow(),3);
-                    tbKamar.setValueAt(Kelas.getSelectedItem().toString(),tbKamar.getSelectedRow(),4);
-                    tbKamar.setValueAt(Double.parseDouble(TTarif.getText()),tbKamar.getSelectedRow(),5);
-                    tbKamar.setValueAt(CmbStatus.getSelectedItem().toString(),tbKamar.getSelectedRow(),6);
-                    emptTeks();
-                }
+                });
+                tampil();
+                emptTeks();
             }
         }
 }//GEN-LAST:event_BtnEditActionPerformed
@@ -799,6 +782,9 @@ public final class DlgKamar extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(! TCari.getText().trim().equals("")){
+            BtnCariActionPerformed(evt);
+        }
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
@@ -875,7 +861,7 @@ public final class DlgKamar extends javax.swing.JDialog {
 }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        runBackground(() ->tampil());
+        tampil();
 }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -891,7 +877,7 @@ public final class DlgKamar extends javax.swing.JDialog {
         BangsalCari.setText("");
         kdbangsalcari.setText("");
         TCari.setText("");
-        runBackground(() ->tampil());
+        tampil();
 }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -910,7 +896,7 @@ public final class DlgKamar extends javax.swing.JDialog {
         if(ChkCari.isSelected()==true){
             panelCari.setVisible(true);
             TCari.setText("");
-            runBackground(() ->tampil());
+            tampil();
             posisi();
         }else if(ChkCari.isSelected()==false){
             panelCari.setVisible(false);
@@ -975,7 +961,7 @@ private void kd_bangsalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
 private void kdbangsalcariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdbangsalcariKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
             BangsalCari.setText(bangsal.tampil3(kdbangsalcari.getText())); 
-            runBackground(() ->tampil());
+            tampil();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             btnKamarCariActionPerformed(null);
         }else{
@@ -998,11 +984,11 @@ private void btnKamarCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:ev
 }//GEN-LAST:event_btnKamarCariKeyPressed
 
 private void CmbCrIsiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_CmbCrIsiItemStateChanged
-    runBackground(() ->tampil());
+    tampil();
 }//GEN-LAST:event_CmbCrIsiItemStateChanged
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        runBackground(() ->tampil());
+        tampil();
     }//GEN-LAST:event_formWindowOpened
 
     private void KelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KelasKeyPressed
@@ -1088,7 +1074,7 @@ private void CmbCrIsiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST
     private widget.Table tbKamar;
     // End of variables declaration//GEN-END:variables
 
-    private void tampil() {
+    public void tampil() {
         Valid.tabelKosong(tabMode);
         try{     
             ps=koneksi.prepareStatement("select kamar.kd_kamar,kamar.kd_bangsal,bangsal.nm_bangsal, "+
@@ -1133,10 +1119,6 @@ private void CmbCrIsiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());
-    }
-    
-    public void tampil2() {
-        runBackground(() ->tampil());
     }
 
     private void posisi() {
@@ -1205,22 +1187,4 @@ private void CmbCrIsiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST
             MnRestore.setEnabled(false);
         }
      }
-     
-     private void runBackground(Runnable task) {
-        if (ceksukses) return;
-        ceksukses = true;
-
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        executor.submit(() -> {
-            try {
-                task.run();
-            } finally {
-                ceksukses = false;
-                SwingUtilities.invokeLater(() -> {
-                    this.setCursor(Cursor.getDefaultCursor());
-                });
-            }
-        });
-    }
 }

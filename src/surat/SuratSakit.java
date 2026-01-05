@@ -987,6 +987,8 @@ public final class SuratSakit extends javax.swing.JDialog {
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
+                // kostume dokter dpjp igd to ranap
+                param.put("namadokterdpjp",Sequel.cariIsi("select dokter.nm_dokter, dpjp_ranap.kd_dokter, reg_periksa.no_rawat from reg_periksa inner join dpjp_ranap on reg_periksa.no_rawat=dpjp_ranap.no_rawat inner join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat=?", TNoRw.getText()));
                 param.put("emailrs",akses.getemailrs());   
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
                 kodedokter=Sequel.cariIsi("select reg_periksa.kd_dokter from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText());
@@ -1018,6 +1020,8 @@ public final class SuratSakit extends javax.swing.JDialog {
             param.put("alamatrs",akses.getalamatrs());
             param.put("kotars",akses.getkabupatenrs());
             param.put("propinsirs",akses.getpropinsirs());
+            //Kostume dpjp igd to ranap
+            param.put("namadokterdpjp",Sequel.cariIsi("select dokter.nm_dokter, dpjp_ranap.kd_dokter, reg_periksa.no_rawat from reg_periksa inner join dpjp_ranap on reg_periksa.no_rawat=dpjp_ranap.no_rawat inner join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat=?", TNoRw.getText()));
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());   
             param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
@@ -1051,6 +1055,8 @@ public final class SuratSakit extends javax.swing.JDialog {
             param.put("kotars",akses.getkabupatenrs());
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
+            // kostume dpjp igd to ranap
+            param.put("namadokterdpjp",Sequel.cariIsi("select dokter.nm_dokter, dpjp_ranap.kd_dokter, reg_periksa.no_rawat from reg_periksa inner join dpjp_ranap on reg_periksa.no_rawat=dpjp_ranap.no_rawat inner join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat=?", TNoRw.getText()));
             param.put("emailrs",akses.getemailrs());  
             param.put("penyakit",Sequel.cariIsi("select concat(diagnosa_pasien.kd_penyakit,' ',penyakit.nm_penyakit) from diagnosa_pasien inner join reg_periksa inner join penyakit "+
                 "on diagnosa_pasien.no_rawat=reg_periksa.no_rawat and diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit "+

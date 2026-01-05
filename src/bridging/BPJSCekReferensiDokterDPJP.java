@@ -31,10 +31,7 @@ import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import javax.swing.JOptionPane;
-import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -58,8 +55,6 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
     private JsonNode root;
     private JsonNode nameNode;
     private JsonNode response;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private volatile boolean ceksukses = false;
         
     /** Creates new form DlgKamar
      * @param parent
@@ -99,19 +94,19 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(Dokter.getText().length()>2){
-                        runBackground(() ->tampil(Dokter.getText()));
+                        tampil(Dokter.getText());
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(Dokter.getText().length()>2){
-                        runBackground(() ->tampil(Dokter.getText()));
+                        tampil(Dokter.getText());
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(Dokter.getText().length()>2){
-                        runBackground(() ->tampil(Dokter.getText()));
+                        tampil(Dokter.getText());
                     }
                 }
             });
@@ -358,7 +353,8 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
             BtnPropinsi.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-            runBackground(() ->tampil(Dokter.getText()));
+            tampil(Dokter.getText());
+            tampil2(Dokter.getText());
             this.setCursor(Cursor.getDefaultCursor());
         }            
     }//GEN-LAST:event_BtnCariActionPerformed
@@ -500,7 +496,9 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
                 JOptionPane.showMessageDialog(rootPane,"Koneksi ke server BPJS terputus...!");
             }
         }
-        
+    } 
+    
+    public void tampil2(String poli) {
         try {
             URL = link+"/referensi/dokter/pelayanan/2/tglPelayanan/"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"/Spesialis/"+KdSep.getText();	
 
@@ -549,23 +547,5 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
 
     public JTable getTable(){
         return tbKamar;
-    }
-    
-    private void runBackground(Runnable task) {
-        if (ceksukses) return;
-        ceksukses = true;
-
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        executor.submit(() -> {
-            try {
-                task.run();
-            } finally {
-                ceksukses = false;
-                SwingUtilities.invokeLater(() -> {
-                    this.setCursor(Cursor.getDefaultCursor());
-                });
-            }
-        });
     }
 }

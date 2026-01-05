@@ -183,7 +183,7 @@
 					<font fontName="Tahoma" size="10"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nm_dokter}+" menerangkan"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{dokterpj}+ " menerangkan"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="191" y="232" width="301" height="14" uuid="da9dd610-7ea0-4d76-835d-cdb666faa53e"/>

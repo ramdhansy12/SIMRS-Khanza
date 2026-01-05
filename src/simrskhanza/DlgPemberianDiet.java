@@ -17,11 +17,8 @@ import java.sql.ResultSet;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
-import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -40,8 +37,6 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
     private PreparedStatement ps,ps2;
     private ResultSet rs;
     private int i=0,pilih=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private volatile boolean ceksukses = false;
 
     /** Creates new form DlgPemberianInfus
      * @param parent
@@ -116,31 +111,19 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        if(TabRawat.getSelectedIndex()==0){
-                            runBackground(() ->tampil());
-                        }else if(TabRawat.getSelectedIndex()==1){
-                            runBackground(() ->tampil2());
-                        }
+                        tampil();
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        if(TabRawat.getSelectedIndex()==0){
-                            runBackground(() ->tampil());
-                        }else if(TabRawat.getSelectedIndex()==1){
-                            runBackground(() ->tampil2());
-                        }
+                        tampil();
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        if(TabRawat.getSelectedIndex()==0){
-                            runBackground(() ->tampil());
-                        }else if(TabRawat.getSelectedIndex()==1){
-                            runBackground(() ->tampil2());
-                        }
+                        tampil();
                     }
                 }
             });
@@ -862,19 +845,38 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
                 param.put("kotars",akses.getkabupatenrs());
                 param.put("propinsirs",akses.getpropinsirs());
                 param.put("kontakrs",akses.getkontakrs());
+                param.put("diagnosa_awal",Sequel.cariIsi("select kamar_inap.diagnosa_awal from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_masuk desc limit 1",TNoRw.getText()));
+//                param.put("diagnosa_awal",Sequel.cariIsi("select kamar_inap.diagnosa_awal from kamar_inap where kamar_inap.no_rawat=? order by kamar_inap.tgl_masuk desc"));
                 param.put("emailrs",akses.getemailrs());   
                 param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-                Valid.MyReportqry("rptBrDiet.jasper","report","::[ Data Pemberian Diet ]::",
-                    "select detail_beri_diet.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,concat(detail_beri_diet.kd_kamar,', ',bangsal.nm_bangsal) as namakamar,"+
-                    "detail_beri_diet.tanggal,detail_beri_diet.waktu,jam_diet_pasien.jam,diet.nama_diet,detail_beri_diet.kd_kamar,detail_beri_diet.kd_diet " +
-                    "from detail_beri_diet inner join reg_periksa on detail_beri_diet.no_rawat=reg_periksa.no_rawat "+
-                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                    "inner join diet on detail_beri_diet.kd_diet=diet.kd_diet "+
-                    "inner join kamar on detail_beri_diet.kd_kamar=kamar.kd_kamar "+
-                    "inner join bangsal on kamar.kd_bangsal=bangsal.kd_bangsal "+
-                    "inner join jam_diet_pasien on detail_beri_diet.waktu=jam_diet_pasien.waktu " +
-                    "where detail_beri_diet.tanggal between '"+Valid.SetTgl(DTPCari1.getSelectedItem()+"")+"' and '"+Valid.SetTgl(DTPCari2.getSelectedItem()+"")+"' and detail_beri_diet.waktu like '%"+WaktuDiet2.getText().trim()+"%' and bangsal.nm_bangsal like '%"+NmBangsalCari.getText().trim()+"%' and "+
-                    "(detail_beri_diet.no_rawat like '%"+TCari.getText().trim()+"%' or reg_periksa.no_rkm_medis like '%"+TCari.getText().trim()+"%' or pasien.nm_pasien like '%"+TCari.getText().trim()+"%') order by bangsal.nm_bangsal,diet.nama_diet",param);
+                Valid.MyReportqry(
+                    "rptBrDiet.jasper",
+                    "report",
+                    "::[ Data Pemberian Diet ]::",
+                    "SELECT detail_beri_diet.no_rawat, reg_periksa.no_rkm_medis, pasien.nm_pasien, " +
+                    "CONCAT(detail_beri_diet.kd_kamar, ', ', bangsal.nm_bangsal) AS namakamar, " +
+                    "detail_beri_diet.tanggal, detail_beri_diet.waktu, jam_diet_pasien.jam, diet.nama_diet, " +
+                    "detail_beri_diet.kd_kamar, detail_beri_diet.kd_diet, " +
+                    "(SELECT diagnosa_awal FROM kamar_inap " +
+                    "   WHERE kamar_inap.no_rawat = detail_beri_diet.no_rawat " +
+                    "   ORDER BY tgl_masuk DESC, jam_masuk DESC LIMIT 1) AS diagnosa_awal " +   // <-- SUBQUERY BENAR
+                    "FROM detail_beri_diet " +
+                    "INNER JOIN reg_periksa ON detail_beri_diet.no_rawat = reg_periksa.no_rawat " +
+                    "INNER JOIN pasien ON reg_periksa.no_rkm_medis = pasien.no_rkm_medis " +
+                    "INNER JOIN diet ON detail_beri_diet.kd_diet = diet.kd_diet " +
+                    "INNER JOIN kamar ON detail_beri_diet.kd_kamar = kamar.kd_kamar " +
+                    "INNER JOIN bangsal ON kamar.kd_bangsal = bangsal.kd_bangsal " +
+                    "INNER JOIN jam_diet_pasien ON detail_beri_diet.waktu = jam_diet_pasien.waktu " +
+                    "WHERE detail_beri_diet.tanggal BETWEEN '" + Valid.SetTgl(DTPCari1.getSelectedItem()+"") +
+                    "' AND '" + Valid.SetTgl(DTPCari2.getSelectedItem()+"") + "' " +
+                    "AND detail_beri_diet.waktu LIKE '%" + WaktuDiet2.getText().trim() + "%' " +
+                    "AND bangsal.nm_bangsal LIKE '%" + NmBangsalCari.getText().trim() + "%' " +
+                    "AND (detail_beri_diet.no_rawat LIKE '%" + TCari.getText().trim() + "%' " +
+                    "     OR reg_periksa.no_rkm_medis LIKE '%" + TCari.getText().trim() + "%' " +
+                    "     OR pasien.nm_pasien LIKE '%" + TCari.getText().trim() + "%') " +
+                    "ORDER BY bangsal.nm_bangsal, diet.nama_diet",
+                    param
+                );
             }
             this.setCursor(Cursor.getDefaultCursor());
         }else{
@@ -901,10 +903,10 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
 }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        if(TabRawat.getSelectedIndex()==0){
-            runBackground(() ->tampil());
+       if(TabRawat.getSelectedIndex()==0){
+            tampil();
         }else if(TabRawat.getSelectedIndex()==1){
-            runBackground(() ->tampil2());
+            tampil2();
         }
 }//GEN-LAST:event_BtnCariActionPerformed
 
@@ -924,16 +926,16 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
         WaktuDiet2.setText("");
         JamDiet2.setText("");
         if(TabRawat.getSelectedIndex()==0){
-            runBackground(() ->tampil());
+            tampil();
         }else if(TabRawat.getSelectedIndex()==1){
-            runBackground(() ->tampil2());
+            tampil2();
         }
 }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            tampil();
             TCari.setText("");
-            runBackground(() ->tampil());
         }else{
             Valid.pindah(evt, BtnCari, TPasien);
         }
@@ -1219,7 +1221,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
         if(TabRawat.getSelectedIndex()==1){
-            runBackground(() ->tampil2());
+            tampil2();
         }
     }//GEN-LAST:event_TabRawatMouseClicked
 
@@ -1359,7 +1361,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }
     }
     
-    private void tampil2() {   
+    public void tampil2() {   
         try{
             Valid.tabelKosong(tabMode2);  
             ps2=koneksi.prepareStatement(
@@ -1463,23 +1465,5 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         BtnHapus.setEnabled(akses.getdiet_pasien());
         BtnPrint.setEnabled(akses.getdiet_pasien());
         MnSisaDietPasien.setEnabled(akses.getsisa_diet_pasien());
-    }
-    
-    private void runBackground(Runnable task) {
-        if (ceksukses) return;
-        ceksukses = true;
-
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        executor.submit(() -> {
-            try {
-                task.run();
-            } finally {
-                ceksukses = false;
-                SwingUtilities.invokeLater(() -> {
-                    this.setCursor(Cursor.getDefaultCursor());
-                });
-            }
-        });
     }
 }

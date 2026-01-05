@@ -1061,7 +1061,7 @@ public final class DlgPetugas extends javax.swing.JDialog {
             Valid.textKosong(KdJbtn,"jabatan");
         }else{
             try {
-                Sequel.AutoComitFalse();
+                koneksi.setAutoCommit(false);
                 Sequel.mengedit(
                     "pegawai","nik='"+tbPetugas.getValueAt(tbPetugas.getSelectedRow(),0).toString()+"'","nik='"+TNip.getText()+"',nama='"+TNm.getText()+"',"+
                     "jk='"+CmbJk.getSelectedItem().toString().replaceAll("PEREMPUAN","Wanita").replaceAll("LAKI-LAKI","Pria")+"',tmp_lahir='"+TTmp.getText()+"',"+
@@ -1074,10 +1074,10 @@ public final class DlgPetugas extends javax.swing.JDialog {
                     "stts_nikah='"+CmbStts.getSelectedItem()+"',alamat='"+TAlmt.getText()+"',kd_jbtn='"+KdJbtn.getText()+"',no_telp='"+TTlp.getText()+"',"+
                     "email='"+Email.getText()+"'"
                 );
-                Sequel.AutoComitTrue();
+                koneksi.setAutoCommit(true);
                 if(tabMode.getRowCount()!=0){tampil();}
                 emptTeks();
-            } catch (Exception ex) {
+            } catch (SQLException ex) {
                 return;
             }            
         }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.16.0.final using JasperReports Library version 6.5.1  -->
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="89322d48-37d1-43d1-81bb-d51a63d79b29">
 	<property name="ireport.zoom" value="2.0"/>
 	<property name="ireport.x" value="0"/>
@@ -343,38 +343,6 @@
 	</columnFooter>
 	<summary>
 		<band height="247">
-			<textField>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="410" y="236" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="01693bd1-207a-4867-9ab6-70e484477658"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font fontName="Tahoma" size="8"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{kabidkeu}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="410" y="236" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="ec5875e5-b2c7-4443-b2aa-6e1ea2585113"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font fontName="Tahoma" size="8"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[(                                                      )]]></text>
-			</staticText>
-			<textField>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="264" y="236" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="593bbc8a-440c-4f15-adb4-45bfe231f144"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font fontName="Tahoma" size="8"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{petugas}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="264" y="236" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="f2b7a89d-226d-4310-9253-f4b6918387ad"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
-					<font fontName="Tahoma" size="8"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[(                                                      )]]></text>
-			</staticText>
 			<staticText>
 				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="4" width="62" height="13" forecolor="#000000" backcolor="#F0F0DC" uuid="74beb2c5-7461-4131-9fe6-85b3e0bbc882"/>
 				<textElement verticalAlignment="Middle">
@@ -521,70 +489,6 @@
 				</textElement>
 				<text><![CDATA[Catatan :]]></text>
 			</staticText>
-			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="103" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="fdfc3520-d87a-4921-a965-f765496c42c1"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="7"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[1. Barang yang dikirim jika tidak sesuai pesanan akan dikembalikan]]></text>
-			</staticText>
-			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="112" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="cb37de91-94bd-44e8-a424-575054a18b60"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="7"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[2. Jika terjadi retur barang, Nota retur Faktur Pajak dibuat supplier sesuai dengan bulan penerbitan faktur pajak awal (saat menerima PO / pesanan barang)]]></text>
-			</staticText>
-			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="121" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="03f9fc18-386e-48af-9741-1ee79c4410b5"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="7"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[3. Pada saat menukarkan faktur, harap melampirkan surat pemesanan barang / PO Lembar penerimaan barang / LPB yang asli, dan lembar faktur pajak yang asli]]></text>
-			</staticText>
-			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="130" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="22817085-7d5e-41a6-acfc-3744ad78839a"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="7"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[4. Nomor PO harap dicantumkan pada setiap lembar penerimaan barang]]></text>
-			</staticText>
-			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="139" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="d1c6f850-b794-4ba9-ae56-2722d34e3cec"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="7"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[5. Tukar faktur di Tim pembelian setiap hari kamis jam 08:00 - 12:00]]></text>
-			</staticText>
-			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="148" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="45c8bd3e-d3b9-4e4f-93e1-ec36c44d98fc"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="7"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[6. Pembayaran tagihan di Bag. Keuangan setiap hari Rabu (09:00 - 11:00)]]></text>
-			</staticText>
-			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="157" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="f6966478-9670-4b2e-b3da-9e19a47ec3e6"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="7"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[7. Kecuali dinyatakan lain, PO berlaku paling lama 7 (tujuh hari) dari tanggal PO (untuk nomor 8 disesuaikan dengan perjanjian dengan supplier)]]></text>
-			</staticText>
-			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="166" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="2ec9c4f5-b3e9-4c4c-9f53-2b7b880152be"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="7"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[8. pembayaran ..... hari setelah barang diterima]]></text>
-			</staticText>
 			<textField pattern="dd/MM/yyyy HH.mm.ss" isBlankWhenNull="false">
 				<reportElement key="textField" x="58" y="186" width="92" height="10" forecolor="#000000" backcolor="#FFFFFF" uuid="4071a0c3-3782-4f4e-a768-16a31739a9b8"/>
 				<box>
@@ -622,7 +526,55 @@
 				<textFieldExpression><![CDATA[$P{tanggal}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="200" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="f4c1d0b1-7029-4808-959d-afe21a00d43f"/>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="103" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="c17dde23-cbbc-4240-a958-bcc0cc1018a6"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[1. Barang yang dikirim jika tidak sesuai pesanan akan dikembalikan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="112" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="e3942847-cfb6-460d-926d-933f32f81314"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[2. Pengiriman barang di Jam Kerja. Senin - Jum'at ( 08:00 - 16:00 ) dan Sabtu ( 08:00 - 13:00).]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="121" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="6a74dd66-5091-4d29-9b9e-d9cf4b891ef3"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[3. Pada saat menukarkan faktur, harap melampirkan faktur atau invoice yang asli.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="130" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="247a6b84-740b-4e7f-b6c0-501cbf4de5ed"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="" stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="132" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="0f74fc07-ac52-42d2-bf8b-6225344455b2"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[4. Tukar faktur di Tim keuangan setiap hari Rabu dan Jumat jam 10:00 - 15:00]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="142" width="553" height="9" forecolor="#000000" backcolor="#F0F0DC" uuid="c3ed06a4-32a2-4051-84bc-f64dde7436af"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Tahoma" size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[5. Kecuali dinyatakan lain, PO berlaku paling lama 7 (tujuh hari) dari tanggal PO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="199" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="a00cd815-5cf8-416e-a328-35f2f6f6cad8"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
@@ -630,7 +582,7 @@
 				<text><![CDATA[Mengetahui]]></text>
 			</staticText>
 			<textField>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="236" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="2eb12a86-59d5-42f2-8acb-68cdd10b77ce"/>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="2" y="235" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="5a93f4c9-8478-4d30-b4fa-691b7bbc6ebe"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
@@ -638,31 +590,63 @@
 				<textFieldExpression><![CDATA[$P{apoteker}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="147" y="200" width="117" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="3bf6c73d-304d-43fb-a29c-e9b707d7d9c3"/>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="437" y="199" width="117" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="a79c99f5-359a-48a3-9420-6a2460a743b6"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Supplier]]></text>
+				<text><![CDATA[Direktur]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="147" y="236" width="117" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="609f44c7-9f76-49eb-a9b2-fc7190ace77b"/>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="437" y="235" width="118" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="788009df-1a53-45dd-881f-86e67713e714"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[(..........................................)]]></text>
+				<text><![CDATA[(dr. Y. BAMBANG SULISTYO)]]></text>
+			</staticText>
+			<textField>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="147" y="235" width="144" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="dd9274a9-fac0-4971-b753-dffb76eed4f1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{petugas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="147" y="235" width="144" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="bd1e2810-72f8-4aa7-a0b6-d4e8bb4944e1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[(                                                      )]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="264" y="200" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="a91353f0-63e3-49cf-8030-22271ce32f3c"/>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="147" y="199" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="8ae44c82-ac73-482a-9f17-1200ffa6bb9c"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[Tim Pembelian]]></text>
 			</staticText>
+			<textField>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="291" y="235" width="146" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="6d2f5733-2f36-47e6-8da5-f6fa3812d240"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kabidkeu}]]></textFieldExpression>
+			</textField>
 			<staticText>
-				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="410" y="200" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="2a3778c5-1532-48a1-86aa-4c0e5b1a4bcc"/>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="291" y="235" width="146" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="f9d27b0b-25ff-422f-8e7a-d859b47920e9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font fontName="Tahoma" size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[(                                                      )]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="292" y="199" width="145" height="10" forecolor="#000000" backcolor="#F0F0DC" uuid="8e39cd95-df39-4b87-a870-62420df186be"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>

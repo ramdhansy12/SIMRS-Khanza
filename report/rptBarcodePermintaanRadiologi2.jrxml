@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="113" pageHeight="56" columnWidth="109" leftMargin="2" rightMargin="2" topMargin="2" bottomMargin="2">
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="196" pageHeight="112" columnWidth="186" leftMargin="5" rightMargin="5" topMargin="5" bottomMargin="14" uuid="924ec512-03bf-4d8b-b528-06204eebabca">
 	<property name="ireport.zoom" value="5.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
@@ -11,101 +12,187 @@
 	<parameter name="kontakrs" class="java.lang.String"/>
 	<parameter name="alamat" class="java.lang.String"/>
 	<parameter name="norm" class="java.lang.String"/>
+	<parameter name="pemeriksaan" class="java.lang.String"/>
+	<parameter name="petugas" class="java.lang.String"/>
+	<parameter name="lahir" class="java.lang.String"/>
+	<parameter name="jkel" class="java.lang.String"/>
+	<parameter name="umur" class="java.lang.String"/>
+	<parameter name="unit" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[select noorder from permintaan_radiologi]]>
 	</queryString>
 	<field name="noorder" class="java.lang.String">
 		<fieldDescription><![CDATA[]]></fieldDescription>
 	</field>
-	<background>
-		<band splitType="Stretch"/>
-	</background>
 	<detail>
-		<band height="47" splitType="Stretch">
-			<componentElement>
-				<reportElement x="0" y="21" width="109" height="18"/>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false" barWidth="1" barHeight="25">
-					<jr:codeExpression><![CDATA[$F{noorder}]]></jr:codeExpression>
-				</jr:barbecue>
-			</componentElement>
-			<line>
-				<reportElement x="4" y="0" width="104" height="1" forecolor="#000000"/>
-				<graphicElement>
-					<pen lineWidth="0.5" lineStyle="Solid"/>
-				</graphicElement>
-			</line>
-			<line>
-				<reportElement x="4" y="44" width="104" height="1" forecolor="#000000"/>
-				<graphicElement>
-					<pen lineWidth="0.5" lineStyle="Solid"/>
-				</graphicElement>
-			</line>
+		<band height="93" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<textField>
-				<reportElement x="26" y="11" width="83" height="9"/>
-				<textElement lineSpacing="Single">
-					<font fontName="Tahoma" size="6"/>
+				<reportElement x="55" y="18" width="126" height="9" uuid="653209a1-ce31-49ae-b886-0c71798c68ac"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA[$P{nama}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{nama}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="54" y="2" width="54" height="9"/>
-				<textElement lineSpacing="Single">
-					<font fontName="Tahoma" size="6"/>
+				<reportElement x="55" y="28" width="126" height="9" uuid="553ea9ab-d24a-4a69-be33-59f484f9087f"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA["Lahir : "+$P{alamat}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{alamat}+ "(" + $P{umur}+ ")" +"/" + $P{jkel}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="26" y="2" width="28" height="9"/>
-				<textElement lineSpacing="Single">
-					<font fontName="Tahoma" size="6"/>
+				<reportElement x="55" y="9" width="126" height="9" uuid="2adb0050-d30f-4318-a9e0-e0fc9c86ef60"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA[$P{norm}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="8" y="38" width="101" height="6"/>
-				<textElement lineSpacing="Single">
-					<font fontName="Tahoma" size="4"/>
-				</textElement>
-				<textFieldExpression class="java.lang.String"><![CDATA[$F{noorder}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{norm}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="5" y="11" width="18" height="9"/>
-				<textElement lineSpacing="Single">
-					<font fontName="Tahoma" size="6"/>
+				<reportElement x="10" y="18" width="27" height="9" uuid="eece3015-2269-40db-8974-0a6550d2513e"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[Nama]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="5" y="2" width="18" height="9"/>
-				<textElement lineSpacing="Single">
-					<font fontName="Tahoma" size="6"/>
+				<reportElement x="10" y="9" width="27" height="9" uuid="6d09c2b6-58a1-4b7e-9245-8bd5a038290d"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[No.RM]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="23" y="2" width="3" height="9"/>
-				<textElement lineSpacing="Single">
-					<font fontName="Tahoma" size="6"/>
+				<reportElement x="51" y="9" width="3" height="9" uuid="cd138da1-9510-4b26-8efd-a85085953a91"/>
+				<textElement>
+					<font fontName="Tahoma" size="6" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="23" y="11" width="3" height="9"/>
-				<textElement lineSpacing="Single">
-					<font fontName="Tahoma" size="6"/>
+				<reportElement x="51" y="18" width="3" height="9" uuid="9fe07e4f-ee64-406b-a231-3806859933c9"/>
+				<textElement>
+					<font fontName="Tahoma" size="6" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[:]]></text>
 			</staticText>
-			<line>
-				<reportElement x="3" y="1" width="1" height="43" forecolor="#000000"/>
+			<staticText>
+				<reportElement x="10" y="59" width="51" height="12" uuid="4803bab7-e64c-4a79-8656-d84a013814b8"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Pemeriksaan]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="65" y="59" width="116" height="21" uuid="358fe02e-119c-49a9-ac88-7d6234db5487"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{pemeriksaan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="55" y="39" width="126" height="9" uuid="0ec59833-7cf1-4acf-9d5f-3c5f35591ae6"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{unit}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="39" width="18" height="9" uuid="16f68abc-bc7b-4f1b-b960-2847667944f1"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Poli]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="51" y="39" width="4" height="9" uuid="76c4177b-5da7-4515-bc60-6c7c1b0d401d"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="51" y="49" width="4" height="9" uuid="0309f374-25a8-49c5-b8a5-3490577a5202"/>
+				<textElement>
+					<font fontName="Tahoma" size="6" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="49" width="27" height="9" uuid="3c1efeae-7a59-4fd9-86ec-2ebf00554077"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Dokter]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="55" y="49" width="126" height="9" uuid="2473b847-3a8c-4259-8524-9b6f6484e534"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{petugas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="61" y="59" width="4" height="9" uuid="a65fadb0-f64e-403e-98c1-bf5251f56380"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true" isItalic="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="28" width="40" height="9" uuid="5d6b912b-1442-4cf5-a850-1c8338e3058e"/>
+				<textElement>
+					<font fontName="Tahoma" size="7" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Lahir/Usia]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="51" y="28" width="4" height="9" uuid="fda0bcee-0976-4c2f-b0b6-81ffa00446cb"/>
+				<textElement>
+					<font fontName="Tahoma" size="6" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[:]]></text>
+			</staticText>
+			<line direction="BottomUp">
+				<reportElement x="181" y="0" width="1" height="93" forecolor="#006666" uuid="2b9b9c4e-19e6-4fc4-9e4f-c9e8cfcababd"/>
 				<graphicElement>
-					<pen lineWidth="0.5" lineStyle="Solid"/>
+					<pen lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line direction="BottomUp">
+				<reportElement x="0" y="0" width="1" height="93" forecolor="#006666" uuid="9fb67451-917f-4c2b-a545-91f6e256118b"/>
+				<graphicElement>
+					<pen lineStyle="Solid"/>
 				</graphicElement>
 			</line>
 			<line>
-				<reportElement x="108" y="1" width="1" height="43" forecolor="#000000"/>
+				<reportElement x="1" y="0" width="179" height="1" forecolor="#006666" uuid="6dbf73ea-56a9-4e13-b07d-0675bf47dde9"/>
 				<graphicElement>
-					<pen lineWidth="0.5" lineStyle="Solid"/>
+					<pen lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="2" y="92" width="179" height="1" forecolor="#006666" uuid="3c82ca19-4a27-45ef-89e2-c831e8a1e819"/>
+				<graphicElement>
+					<pen lineStyle="Solid"/>
 				</graphicElement>
 			</line>
 		</band>

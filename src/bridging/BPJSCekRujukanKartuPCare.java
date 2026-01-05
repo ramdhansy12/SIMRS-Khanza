@@ -42,10 +42,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import javax.swing.JOptionPane;
-import javax.swing.SwingUtilities;
 import keuangan.DlgKamar;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -100,8 +97,6 @@ public final class BPJSCekRujukanKartuPCare extends javax.swing.JDialog {
     private JsonNode response;
     private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     private Date parsedDate;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private volatile boolean ceksukses = false;
 
     /** Creates new form DlgKamar
      * @param parent
@@ -3822,7 +3817,7 @@ public final class BPJSCekRujukanKartuPCare extends javax.swing.JDialog {
         if(NoKartu.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"No.Kartu masih kosong..!!");
         }else{
-            runBackground(() ->tampil(NoKartu.getText().trim()));
+            tampil(NoKartu.getText().trim());
         }
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_BtnCariActionPerformed
@@ -4863,7 +4858,7 @@ public final class BPJSCekRujukanKartuPCare extends javax.swing.JDialog {
             kamar.load();
             kamar.isCek();
             kamar.emptTeks();
-            kamar.tampil2();
+            kamar.tampil();
             kamar.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             kamar.setLocationRelativeTo(internalFrame1);
             kamar.setVisible(true);
@@ -7519,7 +7514,7 @@ public final class BPJSCekRujukanKartuPCare extends javax.swing.JDialog {
     public void SetNoKartu(String NoPeserta){
         emptTeks();
         NoKartu.setText(NoPeserta);
-        runBackground(() ->tampil(NoPeserta));
+        tampil(NoPeserta);
         empt=true;
     }
     
@@ -7716,23 +7711,5 @@ public final class BPJSCekRujukanKartuPCare extends javax.swing.JDialog {
             }
         }
         return statusantrean;
-    }
-    
-    private void runBackground(Runnable task) {
-        if (ceksukses) return;
-        ceksukses = true;
-
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        executor.submit(() -> {
-            try {
-                task.run();
-            } finally {
-                ceksukses = false;
-                SwingUtilities.invokeLater(() -> {
-                    this.setCursor(Cursor.getDefaultCursor());
-                });
-            }
-        });
     }
 }

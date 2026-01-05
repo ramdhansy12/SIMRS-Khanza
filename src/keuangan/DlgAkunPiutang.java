@@ -27,11 +27,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
-import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -48,8 +45,6 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
     private validasi Valid=new validasi();
     private PreparedStatement ps;
     private ResultSet rs;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private volatile boolean ceksukses = false;
 
     /** Creates new form DlgJadwal
      * @param parent
@@ -110,23 +105,26 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
+                        tampil();
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
+                        tampil();
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
+                        tampil();
                     }
                 }
             });
         } 
+        
+        emptTeks();        
+        
     }
     
 
@@ -496,18 +494,12 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
             Valid.textKosong(nama,"Nama Akun");
         }else if(kdrek.getText().trim().equals("")||nmrek.getText().trim().equals("")){
             Valid.textKosong(kdrek,"Rekening");
-        }else if(nmpnj.getText().trim().equals("")||kdpnj.getText().trim().equals("")){
-            Valid.textKosong(kdpnj,"Asuransi/Cara Bayar");
         }else{
-            if(Sequel.menyimpantf("akun_piutang","?,?,?","Nama Akun",3,new String[]{
+            Sequel.menyimpan("akun_piutang","?,?,?","Nama Akun",3,new String[]{
                 nama.getText(),kdrek.getText(),kdpnj.getText()
-            })==true){
-                tabMode.addRow(new Object[]{
-                    false,nama.getText(),kdrek.getText(),nmrek.getText(),nmpnj.getText(),kdpnj.getText()
-                });
-                LCount.setText(""+tabMode.getRowCount());
-                emptTeks();
-            }
+            });
+            tampil();
+            emptTeks();
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -532,13 +524,11 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         for(int i=0;i<tbJadwal.getRowCount();i++){ 
             if(tbJadwal.getValueAt(i,0).toString().equals("true")){
-                if(Sequel.meghapustf("akun_piutang","nama_bayar",tbJadwal.getValueAt(i,1).toString())==true){
-                    tabMode.removeRow(i);
-                    i--;
-                }
+                Sequel.meghapus("akun_piutang","nama_bayar",tbJadwal.getValueAt(i,1).toString());
             }
         } 
-        LCount.setText("" + tabMode.getRowCount());
+        tampil();
+        emptTeks();
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -554,21 +544,13 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
             Valid.textKosong(nama,"Nama Akun");
         }else if(kdrek.getText().trim().equals("")||nmrek.getText().trim().equals("")){
             Valid.textKosong(kdrek,"Rekening");
-        }else if(nmpnj.getText().trim().equals("")||kdpnj.getText().trim().equals("")){
-            Valid.textKosong(kdpnj,"Asuransi/Cara Bayar");
         }else{
             if(tbJadwal.getSelectedRow()>-1){
-                if(Sequel.mengedittf("akun_piutang","nama_bayar=?","nama_bayar=?,kd_rek=?,kd_pj=?",4,new String[]{
+                Sequel.mengedit("akun_piutang","nama_bayar=?","nama_bayar=?,kd_rek=?,kd_pj=?",4,new String[]{
                     nama.getText(),kdrek.getText(),kdpnj.getText(),tbJadwal.getValueAt(tbJadwal.getSelectedRow(),1).toString()
-                })==true){
-                    tbJadwal.setValueAt(false,tbJadwal.getSelectedRow(),0);
-                    tbJadwal.setValueAt(nama.getText(),tbJadwal.getSelectedRow(),1);
-                    tbJadwal.setValueAt(kdrek.getText(),tbJadwal.getSelectedRow(),2);
-                    tbJadwal.setValueAt(nmrek.getText(),tbJadwal.getSelectedRow(),3);
-                    tbJadwal.setValueAt(nmpnj.getText(),tbJadwal.getSelectedRow(),4);
-                    tbJadwal.setValueAt(kdpnj.getText(),tbJadwal.getSelectedRow(),5);
-                    emptTeks();
-                }
+                });
+                tampil();
+                emptTeks();
             }else{
                 JOptionPane.showMessageDialog(rootPane,"Silahkan pilih data pada tabel terlebih dahulu");
                 tbJadwal.requestFocus();
@@ -596,6 +578,9 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        if(! TCari.getText().trim().equals("")){
+            BtnCariActionPerformed(evt);
+        }
         if(tabMode.getRowCount()==0){
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
@@ -635,7 +620,7 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
 }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        runBackground(() ->tampil());
+        tampil();
 }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -648,15 +633,15 @@ public class DlgAkunPiutang extends javax.swing.JDialog {
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
-        runBackground(() ->tampil());
+        tampil();
 }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            tampil();
             TCari.setText("");
-            runBackground(() ->tampil());
         }else{
-            Valid.pindah(evt, BtnCari,BtnKeluar);
+           // Valid.pindah(evt, BtnCari,kddokter);
         }
 }//GEN-LAST:event_BtnAllKeyPressed
 
@@ -737,7 +722,7 @@ private void BtnPoliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             public void keyReleased(KeyEvent e) {}
         }); 
         rekening.emptTeks();
-        rekening.tampil2();
+        rekening.tampil();
         rekening.isCek();
         rekening.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
         rekening.setLocationRelativeTo(internalFrame1);
@@ -745,7 +730,7 @@ private void BtnPoliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
 }//GEN-LAST:event_BtnPoliActionPerformed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        runBackground(() ->tampil());
+        tampil();
     }//GEN-LAST:event_formWindowOpened
 
     private void namaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_namaKeyPressed
@@ -858,20 +843,18 @@ private void BtnPoliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         Valid.tabelKosong(tabMode);
         try{
             ps=koneksi.prepareStatement(
-                "select akun_piutang.nama_bayar,akun_piutang.kd_rek,rekening.nm_rek,penjab.png_jawab,penjab.kd_pj from akun_piutang inner join rekening on akun_piutang.kd_rek=rekening.kd_rek inner join penjab on akun_piutang.kd_pj=penjab.kd_pj "+
-                (TCari.getText().trim().equals("")?"":"where akun_piutang.nama_bayar like ? or rekening.nm_rek like ? or penjab.png_jawab like ? ")+"order by akun_piutang.nama_bayar"
-            );
+                    "select akun_piutang.nama_bayar,akun_piutang.kd_rek,rekening.nm_rek,penjab.png_jawab,penjab.kd_pj "+
+                    "from akun_piutang inner join rekening inner join penjab on akun_piutang.kd_rek=rekening.kd_rek "+
+                    "and akun_piutang.kd_pj=penjab.kd_pj where akun_piutang.nama_bayar like ? or rekening.nm_rek like ? or penjab.png_jawab like ? order by akun_piutang.nama_bayar");
             try {
-                if(!TCari.getText().trim().equals("")){
-                    ps.setString(1,"%"+TCari.getText().trim()+"%");
-                    ps.setString(2,"%"+TCari.getText().trim()+"%");
-                    ps.setString(3,"%"+TCari.getText().trim()+"%");
-                }
-                    
+                ps.setString(1,"%"+TCari.getText().trim()+"%");
+                ps.setString(2,"%"+TCari.getText().trim()+"%");
+                ps.setString(3,"%"+TCari.getText().trim()+"%");
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new Object[]{
-                        false,rs.getString(1),rs.getString(2),rs.getString(3),rs.getString(4),rs.getString(5)
+                        false,rs.getString(1),rs.getString(2),
+                        rs.getString(3),rs.getString(4),rs.getString(5)
                     });
                 }
             } catch (Exception e) {
@@ -922,21 +905,5 @@ private void BtnPoliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         BtnPrint.setEnabled(akses.getakun_piutang());
     }
     
-    private void runBackground(Runnable task) {
-        if (ceksukses) return;
-        ceksukses = true;
-
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        executor.submit(() -> {
-            try {
-                task.run();
-            } finally {
-                ceksukses = false;
-                SwingUtilities.invokeLater(() -> {
-                    this.setCursor(Cursor.getDefaultCursor());
-                });
-            }
-        });
-    }
+    
 }

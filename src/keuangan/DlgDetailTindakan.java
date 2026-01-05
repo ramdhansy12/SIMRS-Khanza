@@ -22,11 +22,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
-import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariDokter;
@@ -64,8 +61,6 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
             biaya_omloop4=0,biaya_omloop5=0,biayasarpras=0,biaya_dokter_pjanak=0,
             biaya_dokter_umum=0;
     private DateFormat format=new SimpleDateFormat("yyyy-MM-dd");
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private volatile boolean ceksukses = false;
 
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -2995,34 +2990,34 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
     private void TabRawatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TabRawatMouseClicked
         switch (TabRawat.getSelectedIndex()) {
             case 0:
-                runBackground(() ->tampil());
+                tampil();
                 break;
             case 1:
-                runBackground(() ->tampil2());
+                tampil2();
                 break;
             case 2:
-                runBackground(() ->tampil3());
+                tampil3();
                 break; 
             case 3:
-                runBackground(() ->tampil4());
+                tampil4();
                 break;
             case 4:
-                runBackground(() ->tampil5());
+                tampil5();
                 break;
             case 5:
-                runBackground(() ->tampil6());
+                tampil6();
                 break;
             case 6:
-                runBackground(() ->tampil7());
+                tampil7();
                 break;
             case 7:
-                runBackground(() ->tampil8());
+                tampil8();
                 break;
             case 8:
-                runBackground(() ->tampil9());
+                tampil9();
                 break;
             case 9:
-                runBackground(() ->tampil10());
+                tampil10();
                 break;
             default:
                 break;
@@ -8800,24 +8795,6 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
                 }    
             }
         }   
-    }
-    
-    private void runBackground(Runnable task) {
-        if (ceksukses) return;
-        ceksukses = true;
-
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        executor.submit(() -> {
-            try {
-                task.run();
-            } finally {
-                ceksukses = false;
-                SwingUtilities.invokeLater(() -> {
-                    this.setCursor(Cursor.getDefaultCursor());
-                });
-            }
-        });
     }
  
 }

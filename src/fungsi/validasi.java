@@ -11,6 +11,7 @@ import java.awt.Dialog.ModalExclusionType;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
+import java.awt.print.PrinterJob;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -51,6 +52,12 @@ import widget.ComboBox;
 import widget.Tanggal;
 import widget.TextArea;
 import java.io.File;
+import javax.print.attribute.HashPrintRequestAttributeSet;
+import javax.print.attribute.PrintRequestAttributeSet;
+import javax.print.attribute.standard.Copies;
+import net.sf.jasperreports.engine.JRExporterParameter;
+import net.sf.jasperreports.engine.export.JRPrintServiceExporter;
+import net.sf.jasperreports.engine.export.JRPrintServiceExporterParameter;
 import widget.TextBox;
 /**
  *
@@ -146,6 +153,89 @@ public final class validasi {
             }
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
+        }
+    }
+    
+        public void MyReportqryabdul(String reportName, String reportDirName, String judul, String qry, Map parameters) {
+        Properties systemProp = System.getProperties();
+
+        // Ambil current dir
+        String currentDir = systemProp.getProperty("user.dir");
+
+        File dir = new File(currentDir);
+//        System.out.println(currentDir);
+
+        File fileRpt;
+        String fullPath = "";
+//        System.out.println(dir);
+        if (dir.isDirectory()) {
+            String[] isiDir = dir.list();
+            for (String iDir : isiDir) {
+                fileRpt = new File(currentDir + File.separatorChar + iDir + File.separatorChar + reportDirName + File.separatorChar + reportName);
+//                System.out.println(fileRpt);
+                if (fileRpt.isFile()) { // Cek apakah file RptMaster.jrxml ada
+                    System.out.println("mencari report");
+                    fullPath = fileRpt.toString();
+                    System.out.println("Found Report File at : " + fullPath);
+                } // end if
+            } // end for i
+        } // end if
+
+        try {
+            ps = connect.prepareStatement(qry);
+            try {
+                String namafile = "./" + reportDirName + "/" + reportName;
+                rs = ps.executeQuery();
+                JRResultSetDataSource rsdt = new JRResultSetDataSource(rs);
+                JasperPrint jasperPrint = JasperFillManager.fillReport(namafile, parameters, rsdt);
+                JasperViewer jasperViewer = new JasperViewer(jasperPrint, false);
+
+                jasperViewer.addWindowListener(new java.awt.event.WindowAdapter() {
+                    @Override
+                    public void windowOpened(java.awt.event.WindowEvent windowEvent) {
+                        // Close the viewer after a delay (adjust the sleep time as needed)
+                        try {
+                            Thread.sleep(10000); // 5000 milliseconds = 5 seconds
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+
+                        jasperViewer.setVisible(false); // Hide the viewer
+                        jasperViewer.dispose(); // Dispose of resources
+                    }
+                });
+
+                PrinterJob printerJob = PrinterJob.getPrinterJob();
+//                printerJob.setPrintService(printerJob.getPrintService());
+                PrintRequestAttributeSet printRequestAttributeSet = new HashPrintRequestAttributeSet();
+                printRequestAttributeSet.add(new Copies(1));
+                JRPrintServiceExporter exporter = new JRPrintServiceExporter();
+
+                exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
+                exporter.setParameter(JRPrintServiceExporterParameter.PRINT_REQUEST_ATTRIBUTE_SET, printRequestAttributeSet);
+                exporter.setParameter(JRPrintServiceExporterParameter.PRINT_SERVICE, printerJob.getPrintService());
+                exporter.setParameter(JRPrintServiceExporterParameter.DISPLAY_PRINT_DIALOG, false);
+                exporter.exportReport();
+
+                jasperViewer.setTitle(judul);
+                Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
+                jasperViewer.setSize(screen.width - 50, screen.height - 50);
+                jasperViewer.setModalExclusionType(ModalExclusionType.TOOLKIT_EXCLUDE);
+                jasperViewer.setLocationRelativeTo(null);
+                jasperViewer.setVisible(true);
+            } catch (Exception rptexcpt) {
+                System.out.println("Report Can't view because : " + rptexcpt);
+                JOptionPane.showMessageDialog(null, "Report Can't view because : " + rptexcpt);
+            } finally {
+                if (rs != null) {
+                    rs.close();
+                }
+                if (ps != null) {
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println(e);
         }
     }
     
@@ -276,20 +366,6 @@ public final class validasi {
                     ps.close();
                 }
             }
-        } catch (Exception e) {
-            System.out.println("Notifikasi : "+e);
-        }
-    }
-    
-    public void autoNomer7(String nomorterakhir,String strAwal,Integer pnj,javax.swing.JTextField teks){
-        try {
-            s=Integer.toString(Integer.parseInt(nomorterakhir)+1);
-            j=s.length();
-            s1="";
-            for(i = 1;i<=pnj-j;i++){
-                s1=s1+"0";
-            }
-            teks.setText(strAwal+s1+s);
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e);
         }
@@ -1308,16 +1384,6 @@ public final class validasi {
         return s;
     }
     
-    public String SetTgl5(String original){
-        original=original.replaceAll("'","");
-        s = "";
-        try {
-            s=original.substring(8,10)+"-"+original.substring(5,7)+"-"+original.substring(0,4)+" "+original.substring(11,19);
-        }catch (Exception e) {
-        }   
-        return s;
-    }
-    
     public String MaxTeks(String original,int max){
         if(original.length()>=max){
             s=original.substring(0,(max-1));
@@ -1380,7 +1446,10 @@ public final class validasi {
     }
 
     public void tabelKosong(DefaultTableModel tabMode) {
-        tabMode.setRowCount(0);
+        j=tabMode.getRowCount();
+        for(i=0;i<j;i++){
+            tabMode.removeRow(0);
+        }
     }
 
     public void textKosong(JComboBox teks, String pesan) {

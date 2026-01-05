@@ -40,9 +40,6 @@ import java.sql.ResultSet;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import keuangan.Jurnal;
 import simrskhanza.DlgCariBangsal;
@@ -72,8 +69,6 @@ public class DlgPemberianObat extends javax.swing.JDialog {
     private final Properties prop = new Properties();
     private int jmlparsial=0;
     private boolean sukses=true,hapusdata=true;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private volatile boolean ceksukses = false;
     
     /** Creates new form DlgPemberianObat
      * @param parent
@@ -152,19 +147,19 @@ public class DlgPemberianObat extends javax.swing.JDialog {
                 @Override
                 public void insertUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() -> tampilPO());
+                        tampilPO();
                     }
                 }
                 @Override
                 public void removeUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() -> tampilPO());
+                        tampilPO();
                     }
                 }
                 @Override
                 public void changedUpdate(DocumentEvent e) {
                     if(TCari.getText().length()>2){
-                        runBackground(() -> tampilPO());
+                        tampilPO();
                     }
                 }
             });
@@ -178,7 +173,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(akses.getform().equals("DlgPemberianObat")){
-                    runBackground(() -> tampilPO());
+                    tampilPO();
                 }
             }
             @Override
@@ -199,7 +194,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
             @Override
             public void windowClosed(WindowEvent e) {
                 if(akses.getform().equals("DlgPemberianObat")){
-                    runBackground(() -> tampilPO());
+                    tampilPO();
                 }
             }
             @Override
@@ -859,7 +854,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
 }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        runBackground(() -> tampilPO());
+        tampilPO();
 }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -1049,7 +1044,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
         TCariPasien.setText("");
-        runBackground(() -> tampilPO());
+        tampilPO();
 }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
@@ -1062,7 +1057,7 @@ public class DlgPemberianObat extends javax.swing.JDialog {
 
     private void TCariPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TCariPasienKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){
-            runBackground(() -> tampilPO());
+            tampilPO();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
             BtnSeek4.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
@@ -1206,7 +1201,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             resep.emptTeks(); 
             resep.isCek();
             resep.setNoRm(TNoRw.getText(),Valid.SetTgl2(tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(),0).toString()),Valid.SetTgl2(tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(),0).toString()),tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(),1).toString().substring(0,2),tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(),1).toString().substring(3,5),tbPemberianObat.getValueAt(tbPemberianObat.getSelectedRow(),1).toString().substring(6,8),status);
-            resep.tampil2();
+            resep.tampil();
             resep.setVisible(true);
         }
     }//GEN-LAST:event_ppResepObatActionPerformed
@@ -1262,7 +1257,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             public void windowClosed(WindowEvent e) {
                 if (depo.getTable().getSelectedRow() != -1) {
                     lokasi=depo.getTable().getValueAt(depo.getTable().getSelectedRow(),0).toString();
-                    runBackground(() -> tampilPO2());
+                    tampilPO2();
                 }
             }
 
@@ -1374,7 +1369,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.Table tbPemberianObat;
     // End of variables declaration//GEN-END:variables
 
-    private void tampilPO() {
+    public void tampilPO() {
         pas="";
         if(!TCariPasien.getText().equals("")){
            pas=" and reg_periksa.no_rkm_medis='"+TCariPasien.getText()+"' "; 
@@ -1439,11 +1434,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         LCount1.setText(""+Valid.SetAngka(jumlahtotal));
     }
     
-    public void tampilPO3() {
-        runBackground(() ->tampilPO());
-    }
-    
-    private void tampilPO2() {
+    public void tampilPO2() {
         pas="";
         if(!TCariPasien.getText().equals("")){
            pas=" and reg_periksa.no_rkm_medis='"+TCariPasien.getText()+"' "; 
@@ -1706,7 +1697,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(akses.getform().equals("DlgPemberianObat")){
-                        runBackground(() -> tampilPO());
+                        tampilPO();
                     }
                 }
                 @Override
@@ -1841,21 +1832,4 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }
     }
 
-    private void runBackground(Runnable task) {
-        if (ceksukses) return;
-        ceksukses = true;
-
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        executor.submit(() -> {
-            try {
-                task.run();
-            } finally {
-                ceksukses = false;
-                SwingUtilities.invokeLater(() -> {
-                    this.setCursor(Cursor.getDefaultCursor());
-                });
-            }
-        });
-    }
 }

@@ -67,7 +67,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Tanggal","Tidak Lagi Memerlukan Perawatan ICU","Kondisi Pasien Yang Menyebabkan Pasien Dirawat Di ICU Telah Teratasi",
             "Pasien Dalam Keadaan Terminal Yang Dengan Terapi Tidak Memberikan Hasil Yang Bermakna","Pasien Meninggal","Pasien Membutuhkan Alat / Prosedur Yang Tidak Tersedia",
             "Keluarga Menghendaki Pasien Dipindahkan","Nadi > 60 Atau < 100 x/menit","SBP > 08 mmHg Atau 20 mmHg Di Atas SBP Pasien","MAP > 60 mmHg","DBP < 120 mmHg",
-            "RR > 12 Sampai < 25 x/menit","NIP/Kode Dokter","DPJP/Dokter Jaga/ICU"
+            "RR > 12 Sampai < 25 x/menit","NIP/Kode Dokter","DPJP/Dokter Jaga/ICU","Keterangan"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -77,7 +77,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 19; i++) {
+        for (i = 0; i < 20; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -94,6 +94,8 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
             }else if(i==17){
                 column.setPreferredWidth(90);
             }else if(i==18){
+                column.setPreferredWidth(90);
+            }else if(i==19){
                 column.setPreferredWidth(150);
             }else{
                 column.setPreferredWidth(100);
@@ -262,6 +264,9 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         jLabel75 = new widget.Label();
         jLabel76 = new widget.Label();
         jLabel77 = new widget.Label();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        Keterangan = new javax.swing.JTextArea();
+        jLabel78 = new widget.Label();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -269,7 +274,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         MnKriteriaKeluarICU.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         MnKriteriaKeluarICU.setForeground(new java.awt.Color(50, 50, 50));
         MnKriteriaKeluarICU.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnKriteriaKeluarICU.setText("Formulir Check List Kriteria Keluar ICU");
+        MnKriteriaKeluarICU.setText("Formulir Checklist Kriteria Keluar ICU");
         MnKriteriaKeluarICU.setName("MnKriteriaKeluarICU"); // NOI18N
         MnKriteriaKeluarICU.setPreferredSize(new java.awt.Dimension(260, 26));
         MnKriteriaKeluarICU.addActionListener(new java.awt.event.ActionListener() {
@@ -458,7 +463,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-07-2023" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-12-2025" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -472,7 +477,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-07-2023" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-12-2025" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -563,7 +568,9 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(250, 255, 245));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(100, 203));
+        FormInput.setPreferredSize(new java.awt.Dimension(100, 403));
+        FormInput.setRequestFocusEnabled(false);
+        FormInput.setVerifyInputWhenFocusTarget(false);
         FormInput.setLayout(null);
 
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -621,7 +628,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         TglLahir.setBounds(689, 10, 100, 23);
 
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-07-2023 21:34:18" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-12-2025 17:02:59" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         Tanggal.setName("Tanggal"); // NOI18N
         Tanggal.setOpaque(false);
@@ -814,10 +821,10 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         Kriteria6.setBounds(710, 140, 80, 23);
 
         jLabel70.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel70.setText("MAP > 60 mmHg");
+        jLabel70.setText("Keterangan :");
         jLabel70.setName("jLabel70"); // NOI18N
         FormInput.add(jLabel70);
-        jLabel70.setBounds(15, 200, 100, 23);
+        jLabel70.setBounds(20, 260, 70, 23);
 
         jLabel69.setText("Keluarga Menghendaki Pasien Dipindahkan :");
         jLabel69.setName("jLabel69"); // NOI18N
@@ -879,6 +886,23 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         jLabel77.setName("jLabel77"); // NOI18N
         FormInput.add(jLabel77);
         jLabel77.setBounds(0, 170, 169, 23);
+
+        jScrollPane1.setName("jScrollPane1"); // NOI18N
+
+        Keterangan.setColumns(20);
+        Keterangan.setRows(5);
+        Keterangan.setDisabledTextColor(new java.awt.Color(255, 255, 255));
+        Keterangan.setName("Keterangan"); // NOI18N
+        jScrollPane1.setViewportView(Keterangan);
+
+        FormInput.add(jScrollPane1);
+        jScrollPane1.setBounds(90, 240, 700, 60);
+
+        jLabel78.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel78.setText("MAP > 60 mmHg");
+        jLabel78.setName("jLabel78"); // NOI18N
+        FormInput.add(jLabel78);
+        jLabel78.setBounds(15, 200, 100, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -979,7 +1003,8 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
                     ganti();
                 }else {
                     if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),17).toString())){
-                        if(Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString(),Sequel.ambiltanggalsekarang())==true){
+//                        if(Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString(),Sequel.ambiltanggalsekarang())==true)
+                        {
                             if(TanggalRegistrasi.getText().equals("")){
                                 TanggalRegistrasi.setText(Sequel.cariIsi("select concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg) from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText()));
                             }
@@ -1045,6 +1070,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>RR > 12 Sampai < 25 x/menit</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIP/Kode Dokter</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>DPJP/Dokter Jaga/ICU</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterangan</b></td>"+
                     "</tr>"
                 );
                 
@@ -1070,6 +1096,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
                             "<td valign='top'>"+tbObat.getValueAt(i,16).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
+                             "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
                         "</tr>");
                 }
                 
@@ -1206,7 +1233,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
                     "checklist_kriteria_keluar_icu.kriteria1,checklist_kriteria_keluar_icu.kriteria2,checklist_kriteria_keluar_icu.kriteria3,"+
                     "checklist_kriteria_keluar_icu.kriteria4,checklist_kriteria_keluar_icu.kriteria5,checklist_kriteria_keluar_icu.kriteria6,"+
                     "checklist_kriteria_keluar_icu.kriteria7,checklist_kriteria_keluar_icu.kriteria8,checklist_kriteria_keluar_icu.kriteria9,"+
-                    "checklist_kriteria_keluar_icu.kriteria10,checklist_kriteria_keluar_icu.kriteria11,checklist_kriteria_keluar_icu.nik,pegawai.nama "+
+                    "checklist_kriteria_keluar_icu.kriteria10,checklist_kriteria_keluar_icu.kriteria11,checklist_kriteria_keluar_icu.nik,pegawai.nama,checklist_kriteria_keluar_icu.keterangan "+
                     "from checklist_kriteria_keluar_icu inner join reg_periksa on checklist_kriteria_keluar_icu.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join pegawai on pegawai.nik=checklist_kriteria_keluar_icu.nik "+
@@ -1307,6 +1334,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
     private widget.Tanggal DTPCari2;
     private widget.PanelBiasa FormInput;
     private widget.TextBox JK;
+    private javax.swing.JTextArea Keterangan;
     private widget.TextBox KodePetugas;
     private widget.ComboBox Kriteria1;
     private widget.ComboBox Kriteria10;
@@ -1358,9 +1386,11 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
     private widget.Label jLabel75;
     private widget.Label jLabel76;
     private widget.Label jLabel77;
+    private widget.Label jLabel78;
     private widget.Label jLabel8;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPopupMenu jPopupMenu1;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
     private widget.panelisi panelGlass8;
@@ -1378,7 +1408,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
                     "checklist_kriteria_keluar_icu.kriteria1,checklist_kriteria_keluar_icu.kriteria2,checklist_kriteria_keluar_icu.kriteria3,"+
                     "checklist_kriteria_keluar_icu.kriteria4,checklist_kriteria_keluar_icu.kriteria5,checklist_kriteria_keluar_icu.kriteria6,"+
                     "checklist_kriteria_keluar_icu.kriteria7,checklist_kriteria_keluar_icu.kriteria8,checklist_kriteria_keluar_icu.kriteria9,"+
-                    "checklist_kriteria_keluar_icu.kriteria10,checklist_kriteria_keluar_icu.kriteria11,checklist_kriteria_keluar_icu.nik,pegawai.nama "+
+                    "checklist_kriteria_keluar_icu.kriteria10,checklist_kriteria_keluar_icu.kriteria11,checklist_kriteria_keluar_icu.nik,pegawai.nama,checklist_kriteria_keluar_icu.keterangan "+
                     "from checklist_kriteria_keluar_icu inner join reg_periksa on checklist_kriteria_keluar_icu.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join pegawai on pegawai.nik=checklist_kriteria_keluar_icu.nik "+
@@ -1389,7 +1419,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
                     "checklist_kriteria_keluar_icu.kriteria1,checklist_kriteria_keluar_icu.kriteria2,checklist_kriteria_keluar_icu.kriteria3,"+
                     "checklist_kriteria_keluar_icu.kriteria4,checklist_kriteria_keluar_icu.kriteria5,checklist_kriteria_keluar_icu.kriteria6,"+
                     "checklist_kriteria_keluar_icu.kriteria7,checklist_kriteria_keluar_icu.kriteria8,checklist_kriteria_keluar_icu.kriteria9,"+
-                    "checklist_kriteria_keluar_icu.kriteria10,checklist_kriteria_keluar_icu.kriteria11,checklist_kriteria_keluar_icu.nik,pegawai.nama "+
+                    "checklist_kriteria_keluar_icu.kriteria10,checklist_kriteria_keluar_icu.kriteria11,checklist_kriteria_keluar_icu.nik,pegawai.nama,checklist_kriteria_keluar_icu.keterangan "+
                     "from checklist_kriteria_keluar_icu inner join reg_periksa on checklist_kriteria_keluar_icu.no_rawat=reg_periksa.no_rawat "+
                     "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join pegawai on pegawai.nik=checklist_kriteria_keluar_icu.nik "+
@@ -1417,7 +1447,7 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
                         rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),rs.getDate("tgl_lahir"),rs.getString("jk"),
                         rs.getString("tanggal"),rs.getString("kriteria1"),rs.getString("kriteria2"),rs.getString("kriteria3"),rs.getString("kriteria4"),
                         rs.getString("kriteria5"),rs.getString("kriteria6"),rs.getString("kriteria7"),rs.getString("kriteria8"),rs.getString("kriteria9"),
-                        rs.getString("kriteria10"),rs.getString("kriteria11"),rs.getString("nik"),rs.getString("nama")
+                        rs.getString("kriteria10"),rs.getString("kriteria11"),rs.getString("nik"),rs.getString("nama"),rs.getString("keterangan")
                     });
                 }
             } catch (Exception e) {
@@ -1450,6 +1480,9 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
         Kriteria11.setSelectedItem("Ya");
         Tanggal.setDate(new Date());
         Kriteria1.requestFocus();
+        Keterangan.setText("");
+        
+       
     } 
 
     private void getData() {
@@ -1470,6 +1503,8 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
             Kriteria9.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString());
             Kriteria10.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),15).toString());
             Kriteria11.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString());
+            Keterangan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),19).toString());
+           
             Valid.SetTgl2(Tanggal,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
         }
     }
@@ -1549,11 +1584,11 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
 
     private void ganti() {
         if(Sequel.mengedittf("checklist_kriteria_keluar_icu","no_rawat=? and tanggal=?","no_rawat=?,tanggal=?,kriteria1=?,kriteria2=?,kriteria3=?,kriteria4=?,kriteria5=?,"+
-                "kriteria6=?,kriteria7=?,kriteria8=?,kriteria9=?,kriteria10=?,kriteria11=?,nik=?",16,new String[]{
+                "kriteria6=?,kriteria7=?,kriteria8=?,kriteria9=?,kriteria10=?,kriteria11=?,nik=?,keterangan=?",17,new String[]{
                 TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),Kriteria1.getSelectedItem().toString(),
                 Kriteria2.getSelectedItem().toString(),Kriteria3.getSelectedItem().toString(),Kriteria4.getSelectedItem().toString(),Kriteria5.getSelectedItem().toString(),
                 Kriteria6.getSelectedItem().toString(),Kriteria7.getSelectedItem().toString(),Kriteria8.getSelectedItem().toString(),Kriteria9.getSelectedItem().toString(),
-                Kriteria10.getSelectedItem().toString(),Kriteria11.getSelectedItem().toString(),KodePetugas.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString(),
+                Kriteria10.getSelectedItem().toString(),Kriteria11.getSelectedItem().toString(),KodePetugas.getText(),Keterangan.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString(),
                 tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()
         })==true){
             tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),0);
@@ -1575,6 +1610,8 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
             tbObat.setValueAt(Kriteria11.getSelectedItem().toString(),tbObat.getSelectedRow(),16);
             tbObat.setValueAt(KodePetugas.getText(),tbObat.getSelectedRow(),17);
             tbObat.setValueAt(NamaPetugas.getText(),tbObat.getSelectedRow(),18);
+            tbObat.setValueAt(Keterangan.getText(),tbObat.getSelectedRow(),19);
+            
             emptTeks();
         }
     }
@@ -1592,17 +1629,17 @@ public final class RMChecklistKriteriaKeluarICU extends javax.swing.JDialog {
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("checklist_kriteria_keluar_icu","?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",14,new String[]{
+        if(Sequel.menyimpantf("checklist_kriteria_keluar_icu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",15,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),Kriteria1.getSelectedItem().toString(),
             Kriteria2.getSelectedItem().toString(),Kriteria3.getSelectedItem().toString(),Kriteria4.getSelectedItem().toString(),Kriteria5.getSelectedItem().toString(),
             Kriteria6.getSelectedItem().toString(),Kriteria7.getSelectedItem().toString(),Kriteria8.getSelectedItem().toString(),Kriteria9.getSelectedItem().toString(),
-            Kriteria10.getSelectedItem().toString(),Kriteria11.getSelectedItem().toString(),KodePetugas.getText()
+            Kriteria10.getSelectedItem().toString(),Kriteria11.getSelectedItem().toString(),KodePetugas.getText(),Keterangan.getText(),
         })==true){
             tabMode.addRow(new Object[]{
                 TNoRw.getText(),TNoRM.getText(),TPasien.getText(),TglLahir.getText(),JK.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19),
                 Kriteria1.getSelectedItem().toString(),Kriteria2.getSelectedItem().toString(),Kriteria3.getSelectedItem().toString(),Kriteria4.getSelectedItem().toString(),Kriteria5.getSelectedItem().toString(),
                 Kriteria6.getSelectedItem().toString(),Kriteria7.getSelectedItem().toString(),Kriteria8.getSelectedItem().toString(),Kriteria9.getSelectedItem().toString(),Kriteria10.getSelectedItem().toString(),
-                Kriteria11.getSelectedItem().toString(),KodePetugas.getText(),NamaPetugas.getText()
+                Kriteria11.getSelectedItem().toString(),KodePetugas.getText(),NamaPetugas.getText(),Keterangan.getText(),
             });
             LCount.setText(""+tabMode.getRowCount());
             emptTeks();

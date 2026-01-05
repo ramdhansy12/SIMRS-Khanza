@@ -69,8 +69,7 @@ public final class RMMCU extends javax.swing.JDialog {
             "Keterangan Mamae","Inspeksi","Palpasi","Hepar","Perkusi Abdomen","Auskultasi","Limpa","Costovertebral","Scoliosis","Kondisi Kulit",
             "Penyakit Kulit","Extrimitas Atas","Keterangan Extrimitas Atas","Extrimitas Bawah","Keterangan Extrimitas Bawah","Area Genitalia",
             "Keterangan Area Genitalia","Anus & Perianal","Keterangan Anus & Perianal","Pemeriksaan Laboratorium", "Rontgen Thorax","EKG",
-            "Spirometri","Audiometri","Treadmill","Romberg Test","Back Strength","ABI Tangan Kanan","ABI Tangan Kiri","ABI Kaki Kanan","ABI Kaki Kiri",
-            "Lain-lain", "Merokok", "Alkohol","Kesimpulan", "Anjuran","Kode Dokter","Nama Dokter Penanggung Jawab"
+            "Spirometri","Audiometri","Lain-lain", "Merokok", "Alkohol", "Obat-obatan", "Olahraga","Kesimpulan", "Anjuran","Kode Dokter","Nama Dokter Penanggung Jawab","Kode Instansi","Nama Instansi","Departemen"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -79,7 +78,7 @@ public final class RMMCU extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 106; i++) {
+        for (i = 0; i < 98; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -272,27 +271,11 @@ public final class RMMCU extends javax.swing.JDialog {
             }else if(i==94){
                 column.setPreferredWidth(200);
             }else if(i==95){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(220);
             }else if(i==96){
-                column.setPreferredWidth(180);
+                column.setPreferredWidth(200);
             }else if(i==97){
-                column.setPreferredWidth(180);
-            }else if(i==98){
-                column.setPreferredWidth(180);
-            }else if(i==99){
                 column.setPreferredWidth(200);
-            }else if(i==100){
-                column.setPreferredWidth(120);
-            }else if(i==101){
-                column.setPreferredWidth(120);
-            }else if(i==102){
-                column.setPreferredWidth(200);
-            }else if(i==103){
-                column.setPreferredWidth(200);
-            }else if(i==104){
-                column.setPreferredWidth(90);
-            }else if(i==105){
-                column.setPreferredWidth(170);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -324,16 +307,18 @@ public final class RMMCU extends javax.swing.JDialog {
         EKG.setDocument(new batasInput((int)1000).getKata(EKG));
         Spirometri.setDocument(new batasInput((int)1000).getKata(Spirometri));
         Audiometri.setDocument(new batasInput((int)1000).getKata(Audiometri));
-        Treadmill.setDocument(new batasInput((int)1000).getKata(Treadmill));
-        Romberg.setDocument(new batasInput((int)1000).getKata(Romberg));
-        Backstrength.setDocument(new batasInput((int)1000).getKata(Backstrength));
-        AbiTanganKanan.setDocument(new batasInput((int)1000).getKata(AbiTanganKanan));
-        AbiTanganKiri.setDocument(new batasInput((int)1000).getKata(AbiTanganKiri));
-        AbiKakiKanan.setDocument(new batasInput((int)1000).getKata(AbiKakiKanan));
-        AbiKakiKiri.setDocument(new batasInput((int)1000).getKata(AbiKakiKiri));
+//        Treadmill.setDocument(new batasInput((int)1000).getKata(Treadmill));
+//        Romberg.setDocument(new batasInput((int)1000).getKata(Romberg));
+//        Backstrength.setDocument(new batasInput((int)1000).getKata(Backstrength));
+//        AbiTanganKanan.setDocument(new batasInput((int)1000).getKata(AbiTanganKanan));
+//        AbiTanganKiri.setDocument(new batasInput((int)1000).getKata(AbiTanganKiri));
+//        AbiKakiKanan.setDocument(new batasInput((int)1000).getKata(AbiKakiKanan));
+//        AbiKakiKiri.setDocument(new batasInput((int)1000).getKata(AbiKakiKiri));
         Lainlain.setDocument(new batasInput((int)1000).getKata(Lainlain));
         Merokok.setDocument(new batasInput((int)100).getKata(Merokok));
         Alkohol.setDocument(new batasInput((int)100).getKata(Alkohol));
+        Merokok1.setDocument(new batasInput((int)100).getKata(Merokok1));
+        Alkohol1.setDocument(new batasInput((int)100).getKata(Alkohol1));
         Kesimpulan.setDocument(new batasInput((int)1000).getKata(Kesimpulan));
         Anjuran.setDocument(new batasInput((int)1000).getKata(Anjuran));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
@@ -541,7 +526,6 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel55 = new widget.Label();
         jLabel50 = new widget.Label();
         jLabel56 = new widget.Label();
-        jLabel51 = new widget.Label();
         RiwayatAlergiMakanan = new widget.TextBox();
         jLabel57 = new widget.Label();
         KeadaanUmum = new widget.ComboBox();
@@ -562,7 +546,6 @@ public final class RMMCU extends javax.swing.JDialog {
         RongsenThorax = new widget.TextArea();
         scrollPane12 = new widget.ScrollPane();
         EKG = new widget.TextArea();
-        jLabel101 = new widget.Label();
         scrollPane14 = new widget.ScrollPane();
         Kesimpulan = new widget.TextArea();
         jLabel102 = new widget.Label();
@@ -698,9 +681,6 @@ public final class RMMCU extends javax.swing.JDialog {
         scrollPane16 = new widget.ScrollPane();
         Audiometri = new widget.TextArea();
         jSeparator17 = new javax.swing.JSeparator();
-        jLabel109 = new widget.Label();
-        scrollPane17 = new widget.ScrollPane();
-        Treadmill = new widget.TextArea();
         jSeparator18 = new javax.swing.JSeparator();
         jLabel110 = new widget.Label();
         scrollPane18 = new widget.ScrollPane();
@@ -776,29 +756,11 @@ public final class RMMCU extends javax.swing.JDialog {
         Anus = new widget.ComboBox();
         jLabel151 = new widget.Label();
         KeteranganAnus = new widget.TextBox();
-        jSeparator22 = new javax.swing.JSeparator();
-        jLabel153 = new widget.Label();
-        scrollPane19 = new widget.ScrollPane();
-        Romberg = new widget.TextArea();
-        jSeparator23 = new javax.swing.JSeparator();
-        jLabel154 = new widget.Label();
-        scrollPane20 = new widget.ScrollPane();
-        Backstrength = new widget.TextArea();
-        jSeparator24 = new javax.swing.JSeparator();
-        jLabel155 = new widget.Label();
-        jLabel156 = new widget.Label();
-        scrollPane21 = new widget.ScrollPane();
-        AbiTanganKanan = new widget.TextArea();
-        jLabel157 = new widget.Label();
-        scrollPane22 = new widget.ScrollPane();
-        AbiTanganKiri = new widget.TextArea();
-        jLabel158 = new widget.Label();
-        scrollPane23 = new widget.ScrollPane();
-        AbiKakiKanan = new widget.TextArea();
-        jLabel159 = new widget.Label();
-        scrollPane24 = new widget.ScrollPane();
-        AbiKakiKiri = new widget.TextArea();
         BtnDokter4 = new widget.Button();
+        Merokok1 = new widget.TextBox();
+        jLabel153 = new widget.Label();
+        Alkohol1 = new widget.TextBox();
+        jLabel109 = new widget.Label();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -1217,7 +1179,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel53.setBounds(10, 70, 180, 23);
 
         TglAsuhan.setForeground(new java.awt.Color(50, 70, 50));
-        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-10-2025 10:43:59" }));
+        TglAsuhan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-11-2025 09:44:22" }));
         TglAsuhan.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TglAsuhan.setName("TglAsuhan"); // NOI18N
         TglAsuhan.setOpaque(false);
@@ -1296,27 +1258,22 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel39.setBounds(264, 430, 170, 23);
 
         jLabel55.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel55.setText("Riwayat Penyakit Sekarang :");
+        jLabel55.setText("Keluhan :");
         jLabel55.setName("jLabel55"); // NOI18N
         FormInput.add(jLabel55);
         jLabel55.setBounds(44, 90, 182, 23);
 
         jLabel50.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel50.setText("Riwayat Penyakit Keluarga :");
+        jLabel50.setText("Riwayat Penyakit :");
         jLabel50.setName("jLabel50"); // NOI18N
         FormInput.add(jLabel50);
         jLabel50.setBounds(319, 90, 160, 23);
 
         jLabel56.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel56.setText("Riwayat Penyakit Dahulu :");
+        jLabel56.setText("Riwayat Keluarga :");
         jLabel56.setName("jLabel56"); // NOI18N
         FormInput.add(jLabel56);
         jLabel56.setBounds(594, 90, 150, 23);
-
-        jLabel51.setText(":");
-        jLabel51.setName("jLabel51"); // NOI18N
-        FormInput.add(jLabel51);
-        jLabel51.setBounds(0, 170, 205, 23);
 
         RiwayatAlergiMakanan.setFocusTraversalPolicyProvider(true);
         RiwayatAlergiMakanan.setName("RiwayatAlergiMakanan"); // NOI18N
@@ -1458,11 +1415,6 @@ public final class RMMCU extends javax.swing.JDialog {
         FormInput.add(scrollPane12);
         scrollPane12.setBounds(44, 1500, 810, 53);
 
-        jLabel101.setText(":");
-        jLabel101.setName("jLabel101"); // NOI18N
-        FormInput.add(jLabel101);
-        jLabel101.setBounds(0, 2220, 91, 23);
-
         scrollPane14.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane14.setName("scrollPane14"); // NOI18N
 
@@ -1479,13 +1431,13 @@ public final class RMMCU extends javax.swing.JDialog {
         scrollPane14.setViewportView(Kesimpulan);
 
         FormInput.add(scrollPane14);
-        scrollPane14.setBounds(44, 2270, 810, 53);
+        scrollPane14.setBounds(50, 1910, 810, 53);
 
         jLabel102.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel102.setText("N. KESIMPULAN");
+        jLabel102.setText("J. KESIMPULAN");
         jLabel102.setName("jLabel102"); // NOI18N
         FormInput.add(jLabel102);
-        jLabel102.setBounds(10, 2250, 190, 23);
+        jLabel102.setBounds(10, 1890, 190, 23);
 
         scrollPane15.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane15.setName("scrollPane15"); // NOI18N
@@ -1503,19 +1455,19 @@ public final class RMMCU extends javax.swing.JDialog {
         scrollPane15.setViewportView(Anjuran);
 
         FormInput.add(scrollPane15);
-        scrollPane15.setBounds(44, 2350, 810, 53);
+        scrollPane15.setBounds(50, 1990, 810, 53);
 
         jLabel103.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel103.setText("O. ANJURAN");
+        jLabel103.setText("K. ANJURAN");
         jLabel103.setName("jLabel103"); // NOI18N
         FormInput.add(jLabel103);
-        jLabel103.setBounds(10, 2330, 330, 23);
+        jLabel103.setBounds(10, 1970, 330, 23);
 
         jLabel104.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel104.setText("M. RIWAYAT MEROKOK DAN KONSUMSI ALKOHOL");
+        jLabel104.setText("I . RIWAYAT MEROKOK DAN KONSUMSI ALKOHOL");
         jLabel104.setName("jLabel104"); // NOI18N
         FormInput.add(jLabel104);
-        jLabel104.setBounds(10, 2200, 340, 23);
+        jLabel104.setBounds(10, 1800, 340, 23);
 
         jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel45.setText("Kepala :");
@@ -1693,10 +1645,10 @@ public final class RMMCU extends javax.swing.JDialog {
         FormInput.add(LubangTelinga);
         LubangTelinga.setBounds(130, 620, 118, 23);
 
-        jLabel105.setText("Alkohol :");
+        jLabel105.setText("Olahraga :");
         jLabel105.setName("jLabel105"); // NOI18N
         FormInput.add(jLabel105);
-        jLabel105.setBounds(456, 2220, 50, 23);
+        jLabel105.setBounds(460, 1860, 50, 23);
 
         jLabel63.setText("Lubang Hidung :");
         jLabel63.setName("jLabel63"); // NOI18N
@@ -1733,15 +1685,20 @@ public final class RMMCU extends javax.swing.JDialog {
         FormInput.add(jLabel65);
         jLabel65.setBounds(417, 620, 103, 23);
 
-        NyeriMastoideus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Tidak Normal", "-" }));
+        NyeriMastoideus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada Kelainan", "Serumen", "Serumen AD", "Serumen AS", "Serumen ADS", "Serumen Prop", "Serumen Prop AD", "Serumen Prop ADS", "Membran Thympani Perforasi AD", "Membran Thympani Perforasi AS", "Membran Thympani Perforasi ADS", "Otitis Eksterna", "Otitis Eksterna AD", "Otitis Eksterna AS", "Otitis Eksterna ADS", "Otitis Media Akut", "Otitis Media Akut AD", "Otitis Media Akut AS", "Otitis Media Akut ADS", "Otitis Media Supuratifa Kronis", "Otitis Media Supuratifa Kronis AD", "Otitis Media Supuratifa Kronis AS", "Otitis Media Supuratifa Kronis ADS" }));
         NyeriMastoideus.setName("NyeriMastoideus"); // NOI18N
+        NyeriMastoideus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                NyeriMastoideusActionPerformed(evt);
+            }
+        });
         NyeriMastoideus.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 NyeriMastoideusKeyPressed(evt);
             }
         });
         FormInput.add(NyeriMastoideus);
-        NyeriMastoideus.setBounds(740, 620, 114, 23);
+        NyeriMastoideus.setBounds(740, 620, 280, 23);
 
         jLabel46.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel46.setText("4. Telinga");
@@ -1801,7 +1758,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel71.setText("Caries  :");
         jLabel71.setName("jLabel71"); // NOI18N
         FormInput.add(jLabel71);
-        jLabel71.setBounds(689, 720, 63, 23);
+        jLabel71.setBounds(640, 720, 63, 23);
 
         jLabel72.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel72.setText("Lidah");
@@ -1824,15 +1781,20 @@ public final class RMMCU extends javax.swing.JDialog {
         FormInput.add(Bibir);
         Bibir.setBounds(118, 720, 88, 23);
 
-        Caries.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada", "Ada", "-" }));
+        Caries.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada Kelainan", "Caries Dentis", "Calculus", "Pulpitis", "Gangren Radix", "Gangren Pulpa", "Caries Dentis, Calculus", "Caries Dentis, Calculus, Gangren Radix", "Caries Dentis, Gangren Radix", "Calculus, Gangren Radix", "Caries Dentis, Pulpitis", "Calculus, Pulpitis" }));
         Caries.setName("Caries"); // NOI18N
+        Caries.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CariesActionPerformed(evt);
+            }
+        });
         Caries.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 CariesKeyPressed(evt);
             }
         });
         FormInput.add(Caries);
-        Caries.setBounds(756, 720, 98, 23);
+        Caries.setBounds(710, 723, 260, 20);
 
         Lidah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Bersih", "Kotor", "Tremor", "-" }));
         Lidah.setName("Lidah"); // NOI18N
@@ -2103,8 +2065,13 @@ public final class RMMCU extends javax.swing.JDialog {
         FormInput.add(Batas);
         Batas.setBounds(756, 950, 98, 23);
 
-        Inspeksi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Datar", "Cembung", "-" }));
+        Inspeksi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Datar", "Cembung", "Hamil" }));
         Inspeksi.setName("Inspeksi"); // NOI18N
+        Inspeksi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                InspeksiActionPerformed(evt);
+            }
+        });
         Inspeksi.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 InspeksiKeyPressed(evt);
@@ -2151,7 +2118,7 @@ public final class RMMCU extends javax.swing.JDialog {
             }
         });
         FormInput.add(Hepar);
-        Hepar.setBounds(724, 1030, 130, 23);
+        Hepar.setBounds(730, 1030, 130, 23);
 
         Limpa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Membesar", "Membesar", "-" }));
         Limpa.setName("Limpa"); // NOI18N
@@ -2161,7 +2128,7 @@ public final class RMMCU extends javax.swing.JDialog {
             }
         });
         FormInput.add(Limpa);
-        Limpa.setBounds(724, 1060, 130, 23);
+        Limpa.setBounds(730, 1060, 130, 23);
 
         NyeriKtok.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada", "Ada Di Kiri", "Ada Di Kanan", "-" }));
         NyeriKtok.setName("NyeriKtok"); // NOI18N
@@ -2346,7 +2313,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jSeparator6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator6.setName("jSeparator6"); // NOI18N
         FormInput.add(jSeparator6);
-        jSeparator6.setBounds(0, 2200, 880, 1);
+        jSeparator6.setBounds(0, 1800, 880, 1);
 
         Merokok.setName("Merokok"); // NOI18N
         Merokok.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2355,7 +2322,7 @@ public final class RMMCU extends javax.swing.JDialog {
             }
         });
         FormInput.add(Merokok);
-        Merokok.setBounds(95, 2220, 344, 23);
+        Merokok.setBounds(100, 1820, 344, 23);
 
         Alkohol.setName("Alkohol"); // NOI18N
         Alkohol.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -2364,14 +2331,14 @@ public final class RMMCU extends javax.swing.JDialog {
             }
         });
         FormInput.add(Alkohol);
-        Alkohol.setBounds(510, 2220, 344, 23);
+        Alkohol.setBounds(520, 1820, 344, 23);
 
         jSeparator7.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator7.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator7.setName("jSeparator7"); // NOI18N
         FormInput.add(jSeparator7);
-        jSeparator7.setBounds(0, 2250, 880, 1);
+        jSeparator7.setBounds(0, 1890, 880, 1);
 
         jLabel32.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel32.setText("Leher");
@@ -2390,7 +2357,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jSeparator8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator8.setName("jSeparator8"); // NOI18N
         FormInput.add(jSeparator8);
-        jSeparator8.setBounds(0, 2330, 880, 1);
+        jSeparator8.setBounds(0, 1970, 880, 1);
 
         jSeparator9.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator9.setForeground(new java.awt.Color(239, 244, 234));
@@ -2509,42 +2476,18 @@ public final class RMMCU extends javax.swing.JDialog {
         FormInput.add(jSeparator17);
         jSeparator17.setBounds(0, 1720, 880, 1);
 
-        jLabel109.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel109.setText("H. TREADMILL");
-        jLabel109.setName("jLabel109"); // NOI18N
-        FormInput.add(jLabel109);
-        jLabel109.setBounds(10, 1720, 182, 23);
-
-        scrollPane17.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        scrollPane17.setName("scrollPane17"); // NOI18N
-        scrollPane17.setPreferredSize(new java.awt.Dimension(199, 52));
-
-        Treadmill.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        Treadmill.setColumns(20);
-        Treadmill.setRows(5);
-        Treadmill.setName("Treadmill"); // NOI18N
-        Treadmill.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                TreadmillKeyPressed(evt);
-            }
-        });
-        scrollPane17.setViewportView(Treadmill);
-
-        FormInput.add(scrollPane17);
-        scrollPane17.setBounds(44, 1740, 810, 53);
-
         jSeparator18.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator18.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator18.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator18.setName("jSeparator18"); // NOI18N
         FormInput.add(jSeparator18);
-        jSeparator18.setBounds(0, 2120, 880, 1);
+        jSeparator18.setBounds(0, 1720, 880, 1);
 
         jLabel110.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel110.setText("L. LAIN-LAIN");
+        jLabel110.setText("H. LAIN-LAIN");
         jLabel110.setName("jLabel110"); // NOI18N
         FormInput.add(jLabel110);
-        jLabel110.setBounds(10, 2120, 182, 23);
+        jLabel110.setBounds(10, 1720, 182, 23);
 
         scrollPane18.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane18.setName("scrollPane18"); // NOI18N
@@ -2562,7 +2505,7 @@ public final class RMMCU extends javax.swing.JDialog {
         scrollPane18.setViewportView(Lainlain);
 
         FormInput.add(scrollPane18);
-        scrollPane18.setBounds(44, 2140, 810, 53);
+        scrollPane18.setBounds(50, 1740, 810, 53);
 
         jLabel111.setText("Sinus :");
         jLabel111.setName("jLabel111"); // NOI18N
@@ -2634,10 +2577,10 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel42.setBounds(0, 220, 127, 23);
 
         jLabel112.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel112.setText("Riwayat Alergi Makanan & Obat");
+        jLabel112.setText("Riwayat Operasi :");
         jLabel112.setName("jLabel112"); // NOI18N
         FormInput.add(jLabel112);
-        jLabel112.setBounds(44, 170, 205, 23);
+        jLabel112.setBounds(110, 170, 110, 23);
 
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel14.setText("BMI Ideal : 18.5 – 22.99");
@@ -2693,10 +2636,10 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel117.setBounds(600, 280, 110, 23);
 
         jLabel118.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel118.setText("Merokok");
+        jLabel118.setText("Obat-obatan :");
         jLabel118.setName("jLabel118"); // NOI18N
         FormInput.add(jLabel118);
-        jLabel118.setBounds(44, 2220, 91, 23);
+        jLabel118.setBounds(20, 1860, 80, 23);
 
         Rambut.setFocusTraversalPolicyProvider(true);
         Rambut.setName("Rambut"); // NOI18N
@@ -2772,7 +2715,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel127.setText(":");
         jLabel127.setName("jLabel127"); // NOI18N
         FormInput.add(jLabel127);
-        jLabel127.setBounds(0, 510, 134, 23);
+        jLabel127.setBounds(0, 520, 134, 23);
 
         jLabel121.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel121.setText("Visus");
@@ -2886,7 +2829,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel140.setBounds(0, 950, 149, 23);
 
         jLabel141.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel141.setText("3. Mammae");
+        jLabel141.setText("3. Mamae");
         jLabel141.setName("jLabel141"); // NOI18N
         FormInput.add(jLabel141);
         jLabel141.setBounds(64, 980, 100, 23);
@@ -2894,7 +2837,7 @@ public final class RMMCU extends javax.swing.JDialog {
         jLabel142.setText(":");
         jLabel142.setName("jLabel142"); // NOI18N
         FormInput.add(jLabel142);
-        jLabel142.setBounds(0, 980, 127, 23);
+        jLabel142.setBounds(0, 980, 118, 23);
 
         Mamae.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Tidak Normal", "-" }));
         Mamae.setName("Mamae"); // NOI18N
@@ -2904,7 +2847,7 @@ public final class RMMCU extends javax.swing.JDialog {
             }
         });
         FormInput.add(Mamae);
-        Mamae.setBounds(131, 980, 114, 23);
+        Mamae.setBounds(122, 980, 114, 23);
 
         KeteranganMamae.setFocusTraversalPolicyProvider(true);
         KeteranganMamae.setName("KeteranganMamae"); // NOI18N
@@ -2914,7 +2857,7 @@ public final class RMMCU extends javax.swing.JDialog {
             }
         });
         FormInput.add(KeteranganMamae);
-        KeteranganMamae.setBounds(248, 980, 606, 23);
+        KeteranganMamae.setBounds(239, 980, 615, 23);
 
         jLabel143.setText(":");
         jLabel143.setName("jLabel143"); // NOI18N
@@ -3037,177 +2980,6 @@ public final class RMMCU extends javax.swing.JDialog {
         FormInput.add(KeteranganAnus);
         KeteranganAnus.setBounds(248, 1290, 606, 23);
 
-        jSeparator22.setBackground(new java.awt.Color(239, 244, 234));
-        jSeparator22.setForeground(new java.awt.Color(239, 244, 234));
-        jSeparator22.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
-        jSeparator22.setName("jSeparator22"); // NOI18N
-        FormInput.add(jSeparator22);
-        jSeparator22.setBounds(0, 1800, 880, 1);
-
-        jLabel153.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel153.setText("I. ROMBERG TEST");
-        jLabel153.setName("jLabel153"); // NOI18N
-        FormInput.add(jLabel153);
-        jLabel153.setBounds(10, 1800, 182, 23);
-
-        scrollPane19.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        scrollPane19.setName("scrollPane19"); // NOI18N
-        scrollPane19.setPreferredSize(new java.awt.Dimension(199, 52));
-
-        Romberg.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        Romberg.setColumns(20);
-        Romberg.setRows(5);
-        Romberg.setName("Romberg"); // NOI18N
-        Romberg.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                RombergKeyPressed(evt);
-            }
-        });
-        scrollPane19.setViewportView(Romberg);
-
-        FormInput.add(scrollPane19);
-        scrollPane19.setBounds(44, 1820, 810, 53);
-
-        jSeparator23.setBackground(new java.awt.Color(239, 244, 234));
-        jSeparator23.setForeground(new java.awt.Color(239, 244, 234));
-        jSeparator23.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
-        jSeparator23.setName("jSeparator23"); // NOI18N
-        FormInput.add(jSeparator23);
-        jSeparator23.setBounds(0, 1880, 880, 1);
-
-        jLabel154.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel154.setText("J. BACK STRENGTH");
-        jLabel154.setName("jLabel154"); // NOI18N
-        FormInput.add(jLabel154);
-        jLabel154.setBounds(10, 1880, 182, 23);
-
-        scrollPane20.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        scrollPane20.setName("scrollPane20"); // NOI18N
-        scrollPane20.setPreferredSize(new java.awt.Dimension(199, 52));
-
-        Backstrength.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        Backstrength.setColumns(20);
-        Backstrength.setRows(5);
-        Backstrength.setName("Backstrength"); // NOI18N
-        Backstrength.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                BackstrengthKeyPressed(evt);
-            }
-        });
-        scrollPane20.setViewportView(Backstrength);
-
-        FormInput.add(scrollPane20);
-        scrollPane20.setBounds(44, 1900, 810, 53);
-
-        jSeparator24.setBackground(new java.awt.Color(239, 244, 234));
-        jSeparator24.setForeground(new java.awt.Color(239, 244, 234));
-        jSeparator24.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
-        jSeparator24.setName("jSeparator24"); // NOI18N
-        FormInput.add(jSeparator24);
-        jSeparator24.setBounds(0, 1960, 880, 1);
-
-        jLabel155.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel155.setText("K. ANKLE BRACHIAL INDEX");
-        jLabel155.setName("jLabel155"); // NOI18N
-        FormInput.add(jLabel155);
-        jLabel155.setBounds(10, 1960, 182, 23);
-
-        jLabel156.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel156.setText("Tangan Kanan :");
-        jLabel156.setName("jLabel156"); // NOI18N
-        FormInput.add(jLabel156);
-        jLabel156.setBounds(44, 1980, 97, 23);
-
-        scrollPane21.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        scrollPane21.setName("scrollPane21"); // NOI18N
-        scrollPane21.setPreferredSize(new java.awt.Dimension(199, 52));
-
-        AbiTanganKanan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        AbiTanganKanan.setColumns(20);
-        AbiTanganKanan.setRows(5);
-        AbiTanganKanan.setName("AbiTanganKanan"); // NOI18N
-        AbiTanganKanan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                AbiTanganKananKeyPressed(evt);
-            }
-        });
-        scrollPane21.setViewportView(AbiTanganKanan);
-
-        FormInput.add(scrollPane21);
-        scrollPane21.setBounds(44, 2000, 395, 43);
-
-        jLabel157.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel157.setText("Tangan Kiri :");
-        jLabel157.setName("jLabel157"); // NOI18N
-        FormInput.add(jLabel157);
-        jLabel157.setBounds(459, 1980, 97, 23);
-
-        scrollPane22.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        scrollPane22.setName("scrollPane22"); // NOI18N
-        scrollPane22.setPreferredSize(new java.awt.Dimension(199, 52));
-
-        AbiTanganKiri.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        AbiTanganKiri.setColumns(20);
-        AbiTanganKiri.setRows(5);
-        AbiTanganKiri.setName("AbiTanganKiri"); // NOI18N
-        AbiTanganKiri.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                AbiTanganKiriKeyPressed(evt);
-            }
-        });
-        scrollPane22.setViewportView(AbiTanganKiri);
-
-        FormInput.add(scrollPane22);
-        scrollPane22.setBounds(459, 2000, 395, 43);
-
-        jLabel158.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel158.setText("Kaki Kanan :");
-        jLabel158.setName("jLabel158"); // NOI18N
-        FormInput.add(jLabel158);
-        jLabel158.setBounds(44, 2050, 97, 23);
-
-        scrollPane23.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        scrollPane23.setName("scrollPane23"); // NOI18N
-        scrollPane23.setPreferredSize(new java.awt.Dimension(199, 52));
-
-        AbiKakiKanan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        AbiKakiKanan.setColumns(20);
-        AbiKakiKanan.setRows(5);
-        AbiKakiKanan.setName("AbiKakiKanan"); // NOI18N
-        AbiKakiKanan.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                AbiKakiKananKeyPressed(evt);
-            }
-        });
-        scrollPane23.setViewportView(AbiKakiKanan);
-
-        FormInput.add(scrollPane23);
-        scrollPane23.setBounds(44, 2070, 395, 43);
-
-        jLabel159.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel159.setText("Kaki Kiri :");
-        jLabel159.setName("jLabel159"); // NOI18N
-        FormInput.add(jLabel159);
-        jLabel159.setBounds(460, 2050, 97, 23);
-
-        scrollPane24.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        scrollPane24.setName("scrollPane24"); // NOI18N
-        scrollPane24.setPreferredSize(new java.awt.Dimension(199, 52));
-
-        AbiKakiKiri.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
-        AbiKakiKiri.setColumns(20);
-        AbiKakiKiri.setRows(5);
-        AbiKakiKiri.setName("AbiKakiKiri"); // NOI18N
-        AbiKakiKiri.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                AbiKakiKiriKeyPressed(evt);
-            }
-        });
-        scrollPane24.setViewportView(AbiKakiKiri);
-
-        FormInput.add(scrollPane24);
-        scrollPane24.setBounds(460, 2070, 395, 43);
-
         BtnDokter4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnDokter4.setMnemonic('2');
         BtnDokter4.setToolTipText("Alt+2");
@@ -3219,7 +2991,36 @@ public final class RMMCU extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnDokter4);
-        BtnDokter4.setBounds(14, 2270, 28, 23);
+        BtnDokter4.setBounds(20, 1910, 28, 23);
+
+        Merokok1.setName("Merokok1"); // NOI18N
+        Merokok1.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                Merokok1KeyPressed(evt);
+            }
+        });
+        FormInput.add(Merokok1);
+        Merokok1.setBounds(100, 1860, 344, 23);
+
+        jLabel153.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel153.setText("Merokok:");
+        jLabel153.setName("jLabel153"); // NOI18N
+        FormInput.add(jLabel153);
+        jLabel153.setBounds(50, 1820, 50, 23);
+
+        Alkohol1.setName("Alkohol1"); // NOI18N
+        Alkohol1.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                Alkohol1KeyPressed(evt);
+            }
+        });
+        FormInput.add(Alkohol1);
+        Alkohol1.setBounds(520, 1860, 344, 23);
+
+        jLabel109.setText("Alkohol :");
+        jLabel109.setName("jLabel109"); // NOI18N
+        FormInput.add(jLabel109);
+        jLabel109.setBounds(460, 1820, 50, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -3263,7 +3064,7 @@ public final class RMMCU extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-10-2025" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-11-2025" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -3277,7 +3078,7 @@ public final class RMMCU extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "21-10-2025" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-11-2025" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -3392,8 +3193,10 @@ public final class RMMCU extends javax.swing.JDialog {
             if(akses.getkode().equals("Admin Utama")){
                 hapus();
             }else{
-                if(KdDokter.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),104).toString())){
-                    if(Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString(),Sequel.ambiltanggalsekarang())==true){
+                if(KdDokter.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),99).toString()))
+                {
+//                    if(Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString(),Sequel.ambiltanggalsekarang())==true)
+                    {
                         hapus();
                     }
                 }else{
@@ -3428,8 +3231,10 @@ public final class RMMCU extends javax.swing.JDialog {
                 if(akses.getkode().equals("Admin Utama")){
                     ganti();
                 }else{
-                    if(KdDokter.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),104).toString())){
-                        if(Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString(),Sequel.ambiltanggalsekarang())==true){
+                    if(KdDokter.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),99).toString()))
+                    {
+//                        if(Sequel.cekTanggal48jam(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString(),Sequel.ambiltanggalsekarang())==true)
+                        {
                             if(TanggalRegistrasi.getText().equals("")){
                                 TanggalRegistrasi.setText(Sequel.cariIsi("select concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg) from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText()));
                             }
@@ -3589,20 +3394,19 @@ public final class RMMCU extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>EKG</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Spirometri</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Audiometri</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Treadmill</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Romberg Test</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Back Strength</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Tangan Kanan</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Tangan Kiri</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Kaki Kanan</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Kaki Kiri</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lain-lain</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lain-lain</b></td>").append(     
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Merokok</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alkohol</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Obat-obatan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Olahraga</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesimpulan</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anjuran</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Dokter Penanggung Jawab</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Instansi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Instansi</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Departemen</b></td>").append(
+                                                
                                 "</tr>"
                             );
                             for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -3712,8 +3516,8 @@ public final class RMMCU extends javax.swing.JDialog {
                                         "<td valign='top'>").append(tbObat.getValueAt(i,101).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,102).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,103).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").append(
+//                                        "<td valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").append(
+//                                        "<td valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").append(
                                     "</tr>");
                             }
                             LoadHTML.setText(
@@ -3838,16 +3642,18 @@ public final class RMMCU extends javax.swing.JDialog {
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>EKG</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Spirometri</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Audiometri</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Treadmill</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Romberg Test</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Back Strength</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Tangan Kanan</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Tangan Kiri</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Kaki Kanan</b></td>").append(
-                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Kaki Kiri</b></td>").append(
+//                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Treadmill</b></td>").append(
+//                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Romberg Test</b></td>").append(
+//                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Back Strength</b></td>").append(
+//                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Tangan Kanan</b></td>").append(
+//                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Tangan Kiri</b></td>").append(
+//                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Kaki Kanan</b></td>").append(
+//                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>ABI Kaki Kiri</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lain-lain</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Merokok</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Alkohol</b></td>").append(
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Obat-obatan</b></td>").append(
+                                    "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Olahraga</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kesimpulan</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Anjuran</b></td>").append(
                                     "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Kode Dokter</b></td>").append(
@@ -3955,14 +3761,14 @@ public final class RMMCU extends javax.swing.JDialog {
                                         "<td valign='top'>").append(tbObat.getValueAt(i,95).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,96).toString()).append("</td>").append(
                                         "<td valign='top'>").append(tbObat.getValueAt(i,97).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,98).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,99).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,100).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,101).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,102).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,103).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").append(
-                                        "<td valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").append(
+//                                        "<td valign='top'>").append(tbObat.getValueAt(i,98).toString()).append("</td>").append(
+//                                        "<td valign='top'>").append(tbObat.getValueAt(i,99).toString()).append("</td>").append(
+//                                        "<td valign='top'>").append(tbObat.getValueAt(i,100).toString()).append("</td>").append(
+//                                        "<td valign='top'>").append(tbObat.getValueAt(i,101).toString()).append("</td>").append(
+//                                        "<td valign='top'>").append(tbObat.getValueAt(i,102).toString()).append("</td>").append(
+//                                        "<td valign='top'>").append(tbObat.getValueAt(i,103).toString()).append("</td>").append(
+//                                        "<td valign='top'>").append(tbObat.getValueAt(i,104).toString()).append("</td>").append(
+//                                        "<td valign='top'>").append(tbObat.getValueAt(i,105).toString()).append("</td>").append(
                                     "</tr>");
                             }
                             LoadHTML.setText(
@@ -4131,7 +3937,9 @@ public final class RMMCU extends javax.swing.JDialog {
     }//GEN-LAST:event_TBKeyPressed
 
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        
+        if(!akses.getkode().equals("Admin Utama")) {
+        BtnHapus.setEnabled(false);
+        }
     }//GEN-LAST:event_formWindowOpened
 
     private void RiwayatAlergiMakananKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RiwayatAlergiMakananKeyPressed
@@ -4172,8 +3980,8 @@ public final class RMMCU extends javax.swing.JDialog {
             param.put("kontakrs",akses.getkontakrs());
             param.put("emailrs",akses.getemailrs());
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-            String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),104).toString());
-            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),105).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),104).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()));
+            String finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),97).toString());
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),98).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),97).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()));
             Valid.MyReportqry("rptCetakPenilaianAwalMCU.jasper","report","::[ Laporan Pengkajian Awal MCU ]::",
                 "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.stts_nikah,penilaian_mcu.tanggal,"+
                 "concat(pasien.alamat,', ',kelurahan.nm_kel,', ',kecamatan.nm_kec,', ',kabupaten.nm_kab,', ',propinsi.nm_prop) as alamat,"+
@@ -4189,9 +3997,8 @@ public final class RMMCU extends javax.swing.JDialog {
                 "penilaian_mcu.keterangan_mamae,penilaian_mcu.inspeksi,penilaian_mcu.palpasi,penilaian_mcu.hepar,penilaian_mcu.perkusi_abdomen,penilaian_mcu.auskultasi,penilaian_mcu.limpa,"+
                 "penilaian_mcu.costovertebral,penilaian_mcu.scoliosis,penilaian_mcu.kondisi_kulit,penilaian_mcu.penyakit_kulit,penilaian_mcu.ekstrimitas_atas,penilaian_mcu.ekstrimitas_atas_ket,"+
                 "penilaian_mcu.ekstrimitas_bawah,penilaian_mcu.ekstrimitas_bawah_ket,penilaian_mcu.area_genitalia,penilaian_mcu.keterangan_area_genitalia,penilaian_mcu.anus_perianal,"+
-                "penilaian_mcu.keterangan_anus_perianal,penilaian_mcu.laborat,penilaian_mcu.radiologi,penilaian_mcu.ekg,penilaian_mcu.spirometri,penilaian_mcu.audiometri,penilaian_mcu.treadmill,"+
-                "penilaian_mcu.romberg_test,penilaian_mcu.back_strength,penilaian_mcu.abi_tangan_kanan,penilaian_mcu.abi_tangan_kiri,penilaian_mcu.abi_kaki_kanan,penilaian_mcu.abi_kaki_kiri,"+
-                "penilaian_mcu.lainlain,penilaian_mcu.merokok,penilaian_mcu.alkohol,penilaian_mcu.kesimpulan,penilaian_mcu.anjuran,penilaian_mcu.kd_dokter,dokter.nm_dokter "+
+                "penilaian_mcu.keterangan_anus_perianal,penilaian_mcu.laborat,penilaian_mcu.radiologi,penilaian_mcu.ekg,penilaian_mcu.spirometri,penilaian_mcu.audiometri, "+
+                "penilaian_mcu.lainlain,penilaian_mcu.merokok,penilaian_mcu.alkohol,penilain_mcu.obatan,penilaian_mcu.olahraga,penilaian_mcu.kesimpulan,penilaian_mcu.anjuran,penilaian_mcu.kd_dokter,dokter.nm_dokter "+
                 "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "inner join penilaian_mcu on reg_periksa.no_rawat=penilaian_mcu.no_rawat "+
                 "inner join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
@@ -4423,15 +4230,11 @@ public final class RMMCU extends javax.swing.JDialog {
     }//GEN-LAST:event_SpirometriKeyPressed
 
     private void AudiometriKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AudiometriKeyPressed
-        Valid.pindah2(evt,Spirometri,Treadmill);
+//        Valid.pindah2(evt,Spirometri,Treadmill);
     }//GEN-LAST:event_AudiometriKeyPressed
 
-    private void TreadmillKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TreadmillKeyPressed
-        Valid.pindah2(evt,Audiometri,Romberg);
-    }//GEN-LAST:event_TreadmillKeyPressed
-
     private void LainlainKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LainlainKeyPressed
-        Valid.pindah2(evt,AbiKakiKiri,Merokok);
+//        Valid.pindah2(evt,AbiKakiKiri,Merokok);
     }//GEN-LAST:event_LainlainKeyPressed
 
     private void SinusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SinusKeyPressed
@@ -4556,30 +4359,6 @@ public final class RMMCU extends javax.swing.JDialog {
         Valid.pindah(evt,Anus,PemeriksaanLaboratorium);
     }//GEN-LAST:event_KeteranganAnusKeyPressed
 
-    private void RombergKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RombergKeyPressed
-        Valid.pindah2(evt,Treadmill,Backstrength);
-    }//GEN-LAST:event_RombergKeyPressed
-
-    private void BackstrengthKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BackstrengthKeyPressed
-        Valid.pindah2(evt,Romberg,AbiTanganKanan);
-    }//GEN-LAST:event_BackstrengthKeyPressed
-
-    private void AbiTanganKananKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AbiTanganKananKeyPressed
-        Valid.pindah2(evt,Backstrength,AbiTanganKiri);
-    }//GEN-LAST:event_AbiTanganKananKeyPressed
-
-    private void AbiTanganKiriKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AbiTanganKiriKeyPressed
-        Valid.pindah2(evt,Backstrength,AbiKakiKanan);
-    }//GEN-LAST:event_AbiTanganKiriKeyPressed
-
-    private void AbiKakiKananKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AbiKakiKananKeyPressed
-        Valid.pindah2(evt,AbiTanganKiri,AbiKakiKiri);
-    }//GEN-LAST:event_AbiKakiKananKeyPressed
-
-    private void AbiKakiKiriKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AbiKakiKiriKeyPressed
-        Valid.pindah2(evt,AbiTanganKanan,Lainlain);
-    }//GEN-LAST:event_AbiKakiKiriKeyPressed
-
     private void RambutKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RambutKeyPressed
         Valid.pindah(evt,NyeriTekananSinusMaxilaris,Palpebra);
     }//GEN-LAST:event_RambutKeyPressed
@@ -4613,8 +4392,8 @@ public final class RMMCU extends javax.swing.JDialog {
                 @Override
                 public void windowClosed(WindowEvent e) {
                     if(form.getTable().getSelectedRow()!= -1){
-                        Kesimpulan.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),0).toString()+"\n");
-                        Anjuran.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),1).toString()+"\n");
+                        Kesimpulan.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),0).toString()+", ");
+                        Anjuran.append(form.getTable().getValueAt(form.getTable().getSelectedRow(),1).toString()+", ");
                         Kesimpulan.requestFocus();
                     }
                 }
@@ -4633,6 +4412,26 @@ public final class RMMCU extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnDokter4ActionPerformed
 
+    private void CariesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CariesActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CariesActionPerformed
+
+    private void InspeksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_InspeksiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_InspeksiActionPerformed
+
+    private void NyeriMastoideusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_NyeriMastoideusActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_NyeriMastoideusActionPerformed
+
+    private void Merokok1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Merokok1KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Merokok1KeyPressed
+
+    private void Alkohol1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_Alkohol1KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_Alkohol1KeyPressed
+
     /**
     * @param args the command line arguments
     */
@@ -4650,11 +4449,8 @@ public final class RMMCU extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private widget.TextArea AbiKakiKanan;
-    private widget.TextArea AbiKakiKiri;
-    private widget.TextArea AbiTanganKanan;
-    private widget.TextArea AbiTanganKiri;
     private widget.TextBox Alkohol;
+    private widget.TextBox Alkohol1;
     private widget.TextArea Anjuran;
     private widget.ComboBox Anus;
     private widget.ComboBox AreaGenitalia;
@@ -4662,7 +4458,6 @@ public final class RMMCU extends javax.swing.JDialog {
     private widget.ComboBox Auskultasi;
     private widget.ComboBox Axila;
     private widget.TextBox BB;
-    private widget.TextArea Backstrength;
     private widget.ComboBox Batas;
     private widget.ComboBox Bibir;
     private widget.Button BtnAll;
@@ -4729,6 +4524,7 @@ public final class RMMCU extends javax.swing.JDialog {
     private widget.ComboBox Mamae;
     private widget.ComboBox MenggunakanKacamata;
     private widget.TextBox Merokok;
+    private widget.TextBox Merokok1;
     private javax.swing.JMenuItem MnPenilaianMCU;
     private widget.TextBox Nadi;
     private widget.TextBox NmDokter;
@@ -4751,7 +4547,6 @@ public final class RMMCU extends javax.swing.JDialog {
     private widget.TextArea RiwayatPenyakitDahulu;
     private widget.TextArea RiwayatPenyakitKeluarga;
     private widget.TextArea RiwayatPenyakitSekarang;
-    private widget.TextArea Romberg;
     private widget.TextArea RongsenThorax;
     private widget.ComboBox Scoliosis;
     private widget.ScrollPane Scroll;
@@ -4775,7 +4570,6 @@ public final class RMMCU extends javax.swing.JDialog {
     private widget.Tanggal TglAsuhan;
     private widget.TextBox TglLahir;
     private widget.ComboBox Tonsil;
-    private widget.TextArea Treadmill;
     private widget.TextBox Visus;
     private widget.ComboBox VocalFremitus;
     private widget.InternalFrame internalFrame1;
@@ -4783,7 +4577,6 @@ public final class RMMCU extends javax.swing.JDialog {
     private widget.InternalFrame internalFrame3;
     private widget.Label jLabel10;
     private widget.Label jLabel100;
-    private widget.Label jLabel101;
     private widget.Label jLabel102;
     private widget.Label jLabel103;
     private widget.Label jLabel104;
@@ -4841,12 +4634,6 @@ public final class RMMCU extends javax.swing.JDialog {
     private widget.Label jLabel151;
     private widget.Label jLabel152;
     private widget.Label jLabel153;
-    private widget.Label jLabel154;
-    private widget.Label jLabel155;
-    private widget.Label jLabel156;
-    private widget.Label jLabel157;
-    private widget.Label jLabel158;
-    private widget.Label jLabel159;
     private widget.Label jLabel16;
     private widget.Label jLabel17;
     private widget.Label jLabel18;
@@ -4882,7 +4669,6 @@ public final class RMMCU extends javax.swing.JDialog {
     private widget.Label jLabel48;
     private widget.Label jLabel49;
     private widget.Label jLabel50;
-    private widget.Label jLabel51;
     private widget.Label jLabel52;
     private widget.Label jLabel53;
     private widget.Label jLabel54;
@@ -4950,9 +4736,6 @@ public final class RMMCU extends javax.swing.JDialog {
     private javax.swing.JSeparator jSeparator2;
     private javax.swing.JSeparator jSeparator20;
     private javax.swing.JSeparator jSeparator21;
-    private javax.swing.JSeparator jSeparator22;
-    private javax.swing.JSeparator jSeparator23;
-    private javax.swing.JSeparator jSeparator24;
     private javax.swing.JSeparator jSeparator3;
     private javax.swing.JSeparator jSeparator4;
     private javax.swing.JSeparator jSeparator5;
@@ -4972,15 +4755,8 @@ public final class RMMCU extends javax.swing.JDialog {
     private widget.ScrollPane scrollPane14;
     private widget.ScrollPane scrollPane15;
     private widget.ScrollPane scrollPane16;
-    private widget.ScrollPane scrollPane17;
     private widget.ScrollPane scrollPane18;
-    private widget.ScrollPane scrollPane19;
     private widget.ScrollPane scrollPane2;
-    private widget.ScrollPane scrollPane20;
-    private widget.ScrollPane scrollPane21;
-    private widget.ScrollPane scrollPane22;
-    private widget.ScrollPane scrollPane23;
-    private widget.ScrollPane scrollPane24;
     private widget.ScrollPane scrollPane3;
     private widget.ScrollPane scrollPane4;
     private widget.Table tbObat;
@@ -4990,51 +4766,81 @@ public final class RMMCU extends javax.swing.JDialog {
         Valid.tabelKosong(tabMode);
         try{
             if(TCari.getText().equals("")){
-                ps=koneksi.prepareStatement(
-                        "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,penilaian_mcu.tanggal,"+
-                        "penilaian_mcu.informasi,penilaian_mcu.rps,penilaian_mcu.rpk,penilaian_mcu.rpd,penilaian_mcu.alergi,penilaian_mcu.keadaan,penilaian_mcu.kesadaran,penilaian_mcu.td,"+
-                        "penilaian_mcu.nadi,penilaian_mcu.rr,penilaian_mcu.tb,penilaian_mcu.bb,penilaian_mcu.suhu,penilaian_mcu.bmi,penilaian_mcu.kasifikasi_bmi,penilaian_mcu.lingkar_pinggang,"+
-                        "penilaian_mcu.risiko_lingkar_pinggang,penilaian_mcu.submandibula,penilaian_mcu.axilla,penilaian_mcu.supraklavikula,penilaian_mcu.leher,penilaian_mcu.inguinal,"+
-                        "penilaian_mcu.oedema,penilaian_mcu.sinus_frontalis,penilaian_mcu.sinus_maxilaris,penilaian_mcu.rambut,penilaian_mcu.palpebra,penilaian_mcu.sklera,penilaian_mcu.cornea,"+
-                        "penilaian_mcu.buta_warna,penilaian_mcu.konjungtiva,penilaian_mcu.lensa,penilaian_mcu.pupil,penilaian_mcu.menggunakan_kacamata,penilaian_mcu.visus,penilaian_mcu.luas_lapang_pandang,"+
-                        "penilaian_mcu.keterangan_luas_lapang_pandang,penilaian_mcu.lubang_telinga,penilaian_mcu.daun_telinga,penilaian_mcu.selaput_pendengaran,penilaian_mcu.proc_mastoideus,"+
-                        "penilaian_mcu.septum_nasi,penilaian_mcu.lubang_hidung,penilaian_mcu.sinus,penilaian_mcu.bibir,penilaian_mcu.gusi,penilaian_mcu.gigi,penilaian_mcu.caries,penilaian_mcu.lidah,"+
-                        "penilaian_mcu.faring,penilaian_mcu.tonsil,penilaian_mcu.kelenjar_limfe,penilaian_mcu.kelenjar_gondok,penilaian_mcu.gerakan_dada,penilaian_mcu.vocal_femitus,"+
-                        "penilaian_mcu.perkusi_dada,penilaian_mcu.bunyi_napas,penilaian_mcu.bunyi_tambahan,penilaian_mcu.ictus_cordis,penilaian_mcu.bunyi_jantung,penilaian_mcu.batas,penilaian_mcu.mamae,"+
-                        "penilaian_mcu.keterangan_mamae,penilaian_mcu.inspeksi,penilaian_mcu.palpasi,penilaian_mcu.hepar,penilaian_mcu.perkusi_abdomen,penilaian_mcu.auskultasi,penilaian_mcu.limpa,"+
-                        "penilaian_mcu.costovertebral,penilaian_mcu.scoliosis,penilaian_mcu.kondisi_kulit,penilaian_mcu.penyakit_kulit,penilaian_mcu.ekstrimitas_atas,penilaian_mcu.ekstrimitas_atas_ket,"+
-                        "penilaian_mcu.ekstrimitas_bawah,penilaian_mcu.ekstrimitas_bawah_ket,penilaian_mcu.area_genitalia,penilaian_mcu.keterangan_area_genitalia,penilaian_mcu.anus_perianal,"+
-                        "penilaian_mcu.keterangan_anus_perianal,penilaian_mcu.laborat,penilaian_mcu.radiologi,penilaian_mcu.ekg,penilaian_mcu.spirometri,penilaian_mcu.audiometri,penilaian_mcu.treadmill,"+
-                        "penilaian_mcu.romberg_test,penilaian_mcu.back_strength,penilaian_mcu.abi_tangan_kanan,penilaian_mcu.abi_tangan_kiri,penilaian_mcu.abi_kaki_kanan,penilaian_mcu.abi_kaki_kiri,"+
-                        "penilaian_mcu.lainlain,penilaian_mcu.merokok,penilaian_mcu.alkohol,penilaian_mcu.kesimpulan,penilaian_mcu.anjuran,penilaian_mcu.kd_dokter,dokter.nm_dokter "+
-                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                        "inner join penilaian_mcu on reg_periksa.no_rawat=penilaian_mcu.no_rawat "+
-                        "inner join dokter on penilaian_mcu.kd_dokter=dokter.kd_dokter where "+
-                        "penilaian_mcu.tanggal between ? and ? order by penilaian_mcu.tanggal");
+                ps = koneksi.prepareStatement(
+                    "SELECT reg_periksa.no_rawat, pasien.no_rkm_medis, pasien.nm_pasien,pasien.pekerjaan, " +
+                    "IF(pasien.jk='L','Laki-Laki','Perempuan') AS jk, pasien.tgl_lahir, penilaian_mcu.tanggal, " +
+                    "penilaian_mcu.informasi, penilaian_mcu.rps, penilaian_mcu.rpk, penilaian_mcu.rpd, penilaian_mcu.alergi, " +
+                    "penilaian_mcu.keadaan, penilaian_mcu.kesadaran, penilaian_mcu.td, penilaian_mcu.nadi, penilaian_mcu.rr, " +
+                    "penilaian_mcu.tb, penilaian_mcu.bb, penilaian_mcu.suhu, penilaian_mcu.bmi, penilaian_mcu.kasifikasi_bmi, " +
+                    "penilaian_mcu.lingkar_pinggang, penilaian_mcu.risiko_lingkar_pinggang, penilaian_mcu.submandibula, " +
+                    "penilaian_mcu.axilla, penilaian_mcu.supraklavikula, penilaian_mcu.leher, penilaian_mcu.inguinal, " +
+                    "penilaian_mcu.oedema, penilaian_mcu.sinus_frontalis, penilaian_mcu.sinus_maxilaris, penilaian_mcu.rambut, " +
+                    "penilaian_mcu.palpebra, penilaian_mcu.sklera, penilaian_mcu.cornea, penilaian_mcu.buta_warna, " +
+                    "penilaian_mcu.konjungtiva, penilaian_mcu.lensa, penilaian_mcu.pupil, penilaian_mcu.menggunakan_kacamata, " +
+                    "penilaian_mcu.visus, penilaian_mcu.luas_lapang_pandang, penilaian_mcu.keterangan_luas_lapang_pandang, " +
+                    "penilaian_mcu.lubang_telinga, penilaian_mcu.daun_telinga, penilaian_mcu.selaput_pendengaran, penilaian_mcu.proc_mastoideus, " +
+                    "penilaian_mcu.septum_nasi, penilaian_mcu.lubang_hidung, penilaian_mcu.sinus, penilaian_mcu.bibir, penilaian_mcu.gusi, penilaian_mcu.gigi, " +
+                    "penilaian_mcu.caries, penilaian_mcu.lidah, penilaian_mcu.faring, penilaian_mcu.tonsil, penilaian_mcu.kelenjar_limfe, " +
+                    "penilaian_mcu.kelenjar_gondok, penilaian_mcu.gerakan_dada, penilaian_mcu.vocal_femitus, penilaian_mcu.perkusi_dada, " +
+                    "penilaian_mcu.bunyi_napas, penilaian_mcu.bunyi_tambahan, penilaian_mcu.ictus_cordis, penilaian_mcu.bunyi_jantung, " +
+                    "penilaian_mcu.batas, penilaian_mcu.mamae, penilaian_mcu.keterangan_mamae, penilaian_mcu.inspeksi, penilaian_mcu.palpasi, " +
+                    "penilaian_mcu.hepar, penilaian_mcu.perkusi_abdomen, penilaian_mcu.auskultasi, penilaian_mcu.limpa, penilaian_mcu.costovertebral, " +
+                    "penilaian_mcu.scoliosis, penilaian_mcu.kondisi_kulit, penilaian_mcu.penyakit_kulit, penilaian_mcu.ekstrimitas_atas, " +
+                    "penilaian_mcu.ekstrimitas_atas_ket, penilaian_mcu.ekstrimitas_bawah, penilaian_mcu.ekstrimitas_bawah_ket, " +
+                    "penilaian_mcu.area_genitalia, penilaian_mcu.keterangan_area_genitalia, penilaian_mcu.anus_perianal, " +
+                    "penilaian_mcu.keterangan_anus_perianal, penilaian_mcu.laborat, penilaian_mcu.radiologi, penilaian_mcu.ekg, " +
+                    "penilaian_mcu.spirometri, penilaian_mcu.audiometri, " +
+                    "penilaian_mcu.lainlain, penilaian_mcu.merokok, penilaian_mcu.alkohol, penilaian_mcu.obatan, penilaian_mcu.olahraga, penilaian_mcu.kesimpulan, " +
+                    "penilaian_mcu.anjuran, penilaian_mcu.kd_dokter, dokter.nm_dokter, " +
+                    "perusahaan_pasien.kode_perusahaan, perusahaan_pasien.nama_perusahaan " +
+                    "FROM reg_periksa " +
+                    "INNER JOIN pasien ON reg_periksa.no_rkm_medis = pasien.no_rkm_medis " +
+                    "INNER JOIN penilaian_mcu ON reg_periksa.no_rawat = penilaian_mcu.no_rawat " +
+                    "INNER JOIN dokter ON penilaian_mcu.kd_dokter = dokter.kd_dokter " +
+                    "LEFT JOIN booking_mcu_perusahaan_berhasil_registrasi ON booking_mcu_perusahaan_berhasil_registrasi.no_rawat = reg_periksa.no_rawat " +
+                    "LEFT JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan.no_mcu = booking_mcu_perusahaan_berhasil_registrasi.no_mcu " +
+                    "LEFT JOIN perusahaan_pasien ON perusahaan_pasien.kode_perusahaan = booking_mcu_perusahaan.kode_perusahaan " +
+                    "WHERE penilaian_mcu.tanggal BETWEEN ? AND ? " +
+                    "ORDER BY penilaian_mcu.tanggal");
             }else{
-                ps=koneksi.prepareStatement(
-                        "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,penilaian_mcu.tanggal,"+
-                        "penilaian_mcu.informasi,penilaian_mcu.rps,penilaian_mcu.rpk,penilaian_mcu.rpd,penilaian_mcu.alergi,penilaian_mcu.keadaan,penilaian_mcu.kesadaran,penilaian_mcu.td,"+
-                        "penilaian_mcu.nadi,penilaian_mcu.rr,penilaian_mcu.tb,penilaian_mcu.bb,penilaian_mcu.suhu,penilaian_mcu.bmi,penilaian_mcu.kasifikasi_bmi,penilaian_mcu.lingkar_pinggang,"+
-                        "penilaian_mcu.risiko_lingkar_pinggang,penilaian_mcu.submandibula,penilaian_mcu.axilla,penilaian_mcu.supraklavikula,penilaian_mcu.leher,penilaian_mcu.inguinal,"+
-                        "penilaian_mcu.oedema,penilaian_mcu.sinus_frontalis,penilaian_mcu.sinus_maxilaris,penilaian_mcu.rambut,penilaian_mcu.palpebra,penilaian_mcu.sklera,penilaian_mcu.cornea,"+
-                        "penilaian_mcu.buta_warna,penilaian_mcu.konjungtiva,penilaian_mcu.lensa,penilaian_mcu.pupil,penilaian_mcu.menggunakan_kacamata,penilaian_mcu.visus,penilaian_mcu.luas_lapang_pandang,"+
-                        "penilaian_mcu.keterangan_luas_lapang_pandang,penilaian_mcu.lubang_telinga,penilaian_mcu.daun_telinga,penilaian_mcu.selaput_pendengaran,penilaian_mcu.proc_mastoideus,"+
-                        "penilaian_mcu.septum_nasi,penilaian_mcu.lubang_hidung,penilaian_mcu.sinus,penilaian_mcu.bibir,penilaian_mcu.gusi,penilaian_mcu.gigi,penilaian_mcu.caries,penilaian_mcu.lidah,"+
-                        "penilaian_mcu.faring,penilaian_mcu.tonsil,penilaian_mcu.kelenjar_limfe,penilaian_mcu.kelenjar_gondok,penilaian_mcu.gerakan_dada,penilaian_mcu.vocal_femitus,"+
-                        "penilaian_mcu.perkusi_dada,penilaian_mcu.bunyi_napas,penilaian_mcu.bunyi_tambahan,penilaian_mcu.ictus_cordis,penilaian_mcu.bunyi_jantung,penilaian_mcu.batas,penilaian_mcu.mamae,"+
-                        "penilaian_mcu.keterangan_mamae,penilaian_mcu.inspeksi,penilaian_mcu.palpasi,penilaian_mcu.hepar,penilaian_mcu.perkusi_abdomen,penilaian_mcu.auskultasi,penilaian_mcu.limpa,"+
-                        "penilaian_mcu.costovertebral,penilaian_mcu.scoliosis,penilaian_mcu.kondisi_kulit,penilaian_mcu.penyakit_kulit,penilaian_mcu.ekstrimitas_atas,penilaian_mcu.ekstrimitas_atas_ket,"+
-                        "penilaian_mcu.ekstrimitas_bawah,penilaian_mcu.ekstrimitas_bawah_ket,penilaian_mcu.area_genitalia,penilaian_mcu.keterangan_area_genitalia,penilaian_mcu.anus_perianal,"+
-                        "penilaian_mcu.keterangan_anus_perianal,penilaian_mcu.laborat,penilaian_mcu.radiologi,penilaian_mcu.ekg,penilaian_mcu.spirometri,penilaian_mcu.audiometri,penilaian_mcu.treadmill,"+
-                        "penilaian_mcu.romberg_test,penilaian_mcu.back_strength,penilaian_mcu.abi_tangan_kanan,penilaian_mcu.abi_tangan_kiri,penilaian_mcu.abi_kaki_kanan,penilaian_mcu.abi_kaki_kiri,"+
-                        "penilaian_mcu.lainlain,penilaian_mcu.merokok,penilaian_mcu.alkohol,penilaian_mcu.kesimpulan,penilaian_mcu.anjuran,penilaian_mcu.kd_dokter,dokter.nm_dokter "+
-                        "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                        "inner join penilaian_mcu on reg_periksa.no_rawat=penilaian_mcu.no_rawat "+
-                        "inner join dokter on penilaian_mcu.kd_dokter=dokter.kd_dokter where penilaian_mcu.tanggal between ? and ? and "+
-                        "(reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
-                        "penilaian_mcu.kd_dokter like ? or dokter.nm_dokter like ?) order by penilaian_mcu.tanggal");
-            }
+                   ps = koneksi.prepareStatement(
+                    "SELECT reg_periksa.no_rawat, pasien.no_rkm_medis, pasien.nm_pasien, pasien.pekerjaan, " +
+                    "IF(pasien.jk='L','Laki-Laki','Perempuan') AS jk, pasien.tgl_lahir, penilaian_mcu.tanggal, " +
+                    "penilaian_mcu.informasi, penilaian_mcu.rps, penilaian_mcu.rpk, penilaian_mcu.rpd, penilaian_mcu.alergi, " +
+                    "penilaian_mcu.keadaan, penilaian_mcu.kesadaran, penilaian_mcu.td, penilaian_mcu.nadi, penilaian_mcu.rr, " +
+                    "penilaian_mcu.tb, penilaian_mcu.bb, penilaian_mcu.suhu, penilaian_mcu.bmi, penilaian_mcu.kasifikasi_bmi, " +
+                    "penilaian_mcu.lingkar_pinggang, penilaian_mcu.risiko_lingkar_pinggang, penilaian_mcu.submandibula, penilaian_mcu.axilla, " +
+                    "penilaian_mcu.supraklavikula, penilaian_mcu.leher, penilaian_mcu.inguinal, penilaian_mcu.oedema, penilaian_mcu.sinus_frontalis, " +
+                    "penilaian_mcu.sinus_maxilaris, penilaian_mcu.rambut, penilaian_mcu.palpebra, penilaian_mcu.sklera, penilaian_mcu.cornea, " +
+                    "penilaian_mcu.buta_warna, penilaian_mcu.konjungtiva, penilaian_mcu.lensa, penilaian_mcu.pupil, penilaian_mcu.menggunakan_kacamata, " +
+                    "penilaian_mcu.visus, penilaian_mcu.luas_lapang_pandang, penilaian_mcu.keterangan_luas_lapang_pandang, penilaian_mcu.lubang_telinga, " +
+                    "penilaian_mcu.daun_telinga, penilaian_mcu.selaput_pendengaran, penilaian_mcu.proc_mastoideus, penilaian_mcu.septum_nasi, " +
+                    "penilaian_mcu.lubang_hidung, penilaian_mcu.sinus, penilaian_mcu.bibir, penilaian_mcu.gusi, penilaian_mcu.gigi, " +
+                    "penilaian_mcu.caries, penilaian_mcu.lidah, penilaian_mcu.faring, penilaian_mcu.tonsil, penilaian_mcu.kelenjar_limfe, " +
+                    "penilaian_mcu.kelenjar_gondok, penilaian_mcu.gerakan_dada, penilaian_mcu.vocal_femitus, penilaian_mcu.perkusi_dada, " +
+                    "penilaian_mcu.bunyi_napas, penilaian_mcu.bunyi_tambahan, penilaian_mcu.ictus_cordis, penilaian_mcu.bunyi_jantung, " +
+                    "penilaian_mcu.batas, penilaian_mcu.mamae, penilaian_mcu.keterangan_mamae, penilaian_mcu.inspeksi, penilaian_mcu.palpasi, " +
+                    "penilaian_mcu.hepar, penilaian_mcu.perkusi_abdomen, penilaian_mcu.auskultasi, penilaian_mcu.limpa, penilaian_mcu.costovertebral, " +
+                    "penilaian_mcu.scoliosis, penilaian_mcu.kondisi_kulit, penilaian_mcu.penyakit_kulit, penilaian_mcu.ekstrimitas_atas, penilaian_mcu.ekstrimitas_atas_ket, " +
+                    "penilaian_mcu.ekstrimitas_bawah, penilaian_mcu.ekstrimitas_bawah_ket, penilaian_mcu.area_genitalia, penilaian_mcu.keterangan_area_genitalia, " +
+                    "penilaian_mcu.anus_perianal, penilaian_mcu.keterangan_anus_perianal, penilaian_mcu.laborat, penilaian_mcu.radiologi, penilaian_mcu.ekg, " +
+                    "penilaian_mcu.spirometri, penilaian_mcu.audiometri, " +
+                    "penilaian_mcu.lainlain, " +
+                    "penilaian_mcu.merokok, penilaian_mcu.alkohol, penilaian_mcu.obatan, penilaian_mcu.olahraga, penilaian_mcu.kesimpulan, penilaian_mcu.anjuran, penilaian_mcu.kd_dokter, dokter.nm_dokter, " +
+                    "perusahaan_pasien.kode_perusahaan, perusahaan_pasien.nama_perusahaan " +
+                    "FROM reg_periksa " +
+                    "INNER JOIN pasien ON reg_periksa.no_rkm_medis = pasien.no_rkm_medis " +
+                    "INNER JOIN penilaian_mcu ON reg_periksa.no_rawat = penilaian_mcu.no_rawat " +
+                    "INNER JOIN dokter ON penilaian_mcu.kd_dokter = dokter.kd_dokter " +
+                    "LEFT JOIN booking_mcu_perusahaan_berhasil_registrasi ON booking_mcu_perusahaan_berhasil_registrasi.no_rawat = reg_periksa.no_rawat " +
+                    "LEFT JOIN booking_mcu_perusahaan ON booking_mcu_perusahaan.no_mcu = booking_mcu_perusahaan_berhasil_registrasi.no_mcu " +
+                    "LEFT JOIN perusahaan_pasien ON perusahaan_pasien.kode_perusahaan = booking_mcu_perusahaan.kode_perusahaan " +
+                    "WHERE penilaian_mcu.tanggal BETWEEN ? AND ? AND " +
+                    "(reg_periksa.no_rawat LIKE ? OR pasien.no_rkm_medis LIKE ? OR pasien.nm_pasien LIKE ? OR " +
+                    "penilaian_mcu.kd_dokter LIKE ? OR dokter.nm_dokter LIKE ? OR perusahaan_pasien.nama_perusahaan LIKE ? OR perusahaan_pasien.kode_perusahaan LIKE ?) " +
+                    "ORDER BY penilaian_mcu.tanggal");
+                                
+                    }
                 
             try {
                 if(TCari.getText().equals("")){
@@ -5048,6 +4854,8 @@ public final class RMMCU extends javax.swing.JDialog {
                     ps.setString(5,"%"+TCari.getText()+"%");
                     ps.setString(6,"%"+TCari.getText()+"%");
                     ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                    ps.setString(9,"%"+TCari.getText()+"%");
                 }   
                 rs=ps.executeQuery();
                 while(rs.next()){
@@ -5071,10 +4879,8 @@ public final class RMMCU extends javax.swing.JDialog {
                         rs.getString("ekstrimitas_atas"),rs.getString("ekstrimitas_atas_ket"),rs.getString("ekstrimitas_bawah"),rs.getString("ekstrimitas_bawah_ket"),
                         rs.getString("area_genitalia"),rs.getString("keterangan_area_genitalia"),rs.getString("anus_perianal"),rs.getString("keterangan_anus_perianal"),
                         rs.getString("laborat"),rs.getString("radiologi"),rs.getString("ekg"),rs.getString("spirometri"),rs.getString("audiometri"),
-                        rs.getString("treadmill"),rs.getString("romberg_test"),rs.getString("back_strength"),rs.getString("abi_tangan_kanan"),
-                        rs.getString("abi_tangan_kiri"),rs.getString("abi_kaki_kanan"),rs.getString("abi_kaki_kiri"),rs.getString("lainlain"),
-                        rs.getString("merokok"),rs.getString("alkohol"),rs.getString("kesimpulan"),rs.getString("anjuran"),rs.getString("kd_dokter"),
-                        rs.getString("nm_dokter")
+                        rs.getString("lainlain"),rs.getString("merokok"),rs.getString("alkohol"),rs.getString("obatan"),rs.getString("olahraga"),rs.getString("kesimpulan"),rs.getString("anjuran"),rs.getString("kd_dokter"),
+                        rs.getString("nm_dokter"),rs.getString("kode_perusahaan"),rs.getString("nama_perusahaan"),rs.getString("pekerjaan"),
                     });
                 }
             } catch (Exception e) {
@@ -5182,16 +4988,18 @@ public final class RMMCU extends javax.swing.JDialog {
         EKG.setText("");
         Spirometri.setText("");
         Audiometri.setText("");
-        Treadmill.setText("");
-        Romberg.setText("");
-        Backstrength.setText("");
-        AbiTanganKanan.setText("");
-        AbiTanganKiri.setText("");
-        AbiKakiKanan.setText("");
-        AbiKakiKiri.setText("");
+//        Treadmill.setText("");
+//        Romberg.setText("");
+//        Backstrength.setText("");
+//        AbiTanganKanan.setText("");
+//        AbiTanganKiri.setText("");
+//        AbiKakiKanan.setText("");
+//        AbiKakiKiri.setText("");
         Lainlain.setText("");
         Merokok.setText("");
         Alkohol.setText("");
+        Merokok1.setText("");
+        Alkohol1.setText("");
         Kesimpulan.setText("");
         Anjuran.setText("");
         TabRawat.setSelectedIndex(0);
@@ -5291,18 +5099,13 @@ public final class RMMCU extends javax.swing.JDialog {
             EKG.setText(tbObat.getValueAt(tbObat.getSelectedRow(),89).toString());
             Spirometri.setText(tbObat.getValueAt(tbObat.getSelectedRow(),90).toString());
             Audiometri.setText(tbObat.getValueAt(tbObat.getSelectedRow(),91).toString());
-            Treadmill.setText(tbObat.getValueAt(tbObat.getSelectedRow(),92).toString());
-            Romberg.setText(tbObat.getValueAt(tbObat.getSelectedRow(),93).toString());
-            Backstrength.setText(tbObat.getValueAt(tbObat.getSelectedRow(),94).toString());
-            AbiTanganKanan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),95).toString());
-            AbiTanganKiri.setText(tbObat.getValueAt(tbObat.getSelectedRow(),96).toString());
-            AbiKakiKanan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),97).toString());
-            AbiKakiKiri.setText(tbObat.getValueAt(tbObat.getSelectedRow(),98).toString());
-            Lainlain.setText(tbObat.getValueAt(tbObat.getSelectedRow(),99).toString());
-            Merokok.setText(tbObat.getValueAt(tbObat.getSelectedRow(),100).toString());
-            Alkohol.setText(tbObat.getValueAt(tbObat.getSelectedRow(),101).toString());
-            Kesimpulan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),102).toString());
-            Anjuran.setText(tbObat.getValueAt(tbObat.getSelectedRow(),103).toString());
+            Lainlain.setText(tbObat.getValueAt(tbObat.getSelectedRow(),92).toString());
+            Merokok.setText(tbObat.getValueAt(tbObat.getSelectedRow(),93).toString());
+            Alkohol.setText(tbObat.getValueAt(tbObat.getSelectedRow(),94).toString());
+            Merokok1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),95).toString());
+            Alkohol1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),96).toString());
+            Kesimpulan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),97).toString());
+            Anjuran.setText(tbObat.getValueAt(tbObat.getSelectedRow(),98).toString());
             Valid.SetTgl2(TglAsuhan,tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
         }
     }
@@ -5388,8 +5191,8 @@ public final class RMMCU extends javax.swing.JDialog {
                 "axilla=?,supraklavikula=?,leher=?,inguinal=?,oedema=?,sinus_frontalis=?,sinus_maxilaris=?,rambut=?,palpebra=?,sklera=?,cornea=?,buta_warna=?,konjungtiva=?,lensa=?,pupil=?,menggunakan_kacamata=?,visus=?,luas_lapang_pandang=?,keterangan_luas_lapang_pandang=?,"+
                 "lubang_telinga=?,daun_telinga=?,selaput_pendengaran=?,proc_mastoideus=?,septum_nasi=?,lubang_hidung=?,sinus=?,bibir=?,gusi=?,gigi=?,caries=?,lidah=?,faring=?,tonsil=?,kelenjar_limfe=?,kelenjar_gondok=?,gerakan_dada=?,vocal_femitus=?,perkusi_dada=?,bunyi_napas=?,"+
                 "bunyi_tambahan=?,ictus_cordis=?,bunyi_jantung=?,batas=?,mamae=?,keterangan_mamae=?,inspeksi=?,palpasi=?,hepar=?,perkusi_abdomen=?,auskultasi=?,limpa=?,costovertebral=?,scoliosis=?,kondisi_kulit=?,penyakit_kulit=?,ekstrimitas_atas=?,ekstrimitas_atas_ket=?,"+
-                "ekstrimitas_bawah=?,ekstrimitas_bawah_ket=?,area_genitalia=?,keterangan_area_genitalia=?,anus_perianal=?,keterangan_anus_perianal=?,laborat=?,radiologi=?,ekg=?,spirometri=?,audiometri=?,treadmill=?,romberg_test=?,back_strength=?,abi_tangan_kanan=?,abi_tangan_kiri=?,"+
-                "abi_kaki_kanan=?,abi_kaki_kiri=?,lainlain=?,merokok=?,alkohol=?,kesimpulan=?,anjuran=?",102,new String[]{
+                "ekstrimitas_bawah=?,ekstrimitas_bawah_ket=?,area_genitalia=?,keterangan_area_genitalia=?,anus_perianal=?,keterangan_anus_perianal=?,laborat=?,radiologi=?,ekg=?,spirometri=?,audiometri=?,"+
+                "lainlain=?,merokok=?,alkohol=?,obatan=?,olahraga=?,kesimpulan=?,anjuran=?",97,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Informasi.getSelectedItem().toString(),RiwayatPenyakitSekarang.getText(),RiwayatPenyakitKeluarga.getText(), 
                 RiwayatPenyakitDahulu.getText(),RiwayatAlergiMakanan.getText(),KeadaanUmum.getSelectedItem().toString(),Kesadaran.getSelectedItem().toString(),TD.getText(),Nadi.getText(),RR.getText(),TB.getText(),BB.getText(),Suhu.getText(),IMT.getText(),KlasifikasiIMT.getText(),
                 LP.getText(),RisikoLP.getText(),Submandibula.getSelectedItem().toString(),Axila.getSelectedItem().toString(),Supraklavikula.getSelectedItem().toString(),Leher.getSelectedItem().toString(),Inguinal.getSelectedItem().toString(),Oedema.getSelectedItem().toString(),
@@ -5402,7 +5205,7 @@ public final class RMMCU extends javax.swing.JDialog {
                 KeteranganMamae.getText(),Inspeksi.getSelectedItem().toString(),Palpasi.getSelectedItem().toString(),Hepar.getSelectedItem().toString(),PerkusiAbdomen.getSelectedItem().toString(),Auskultasi.getSelectedItem().toString(),Limpa.getSelectedItem().toString(),
                 NyeriKtok.getSelectedItem().toString(),Scoliosis.getSelectedItem().toString(),Kulit.getSelectedItem().toString(),PenyakitKulit.getText(),ExtremitasAtas.getSelectedItem().toString(),KetExtremitasAtas.getText(),ExtremitasBawah.getSelectedItem().toString(),
                 KetExtremitasBawah.getText(),AreaGenitalia.getSelectedItem().toString(),KeteranganAreaGenitalia.getText(),Anus.getSelectedItem().toString(),KeteranganAnus.getText(),PemeriksaanLaboratorium.getText(),RongsenThorax.getText(),EKG.getText(),Spirometri.getText(),
-                Audiometri.getText(),Treadmill.getText(),Romberg.getText(),Backstrength.getText(),AbiTanganKanan.getText(),AbiTanganKiri.getText(),AbiKakiKanan.getText(),AbiKakiKiri.getText(),Lainlain.getText(),Merokok.getText(),Alkohol.getText(),Kesimpulan.getText(),Anjuran.getText(),
+                Audiometri.getText(),Lainlain.getText(),Merokok.getText(),Merokok1.getText(),Alkohol.getText(),Alkohol1.getText(),Kesimpulan.getText(),Anjuran.getText(),
                 tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
              })==true){
                 tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),0);
@@ -5497,40 +5300,137 @@ public final class RMMCU extends javax.swing.JDialog {
                 tbObat.setValueAt(EKG.getText(),tbObat.getSelectedRow(),89);
                 tbObat.setValueAt(Spirometri.getText(),tbObat.getSelectedRow(),90);
                 tbObat.setValueAt(Audiometri.getText(),tbObat.getSelectedRow(),91);
-                tbObat.setValueAt(Treadmill.getText(),tbObat.getSelectedRow(),92);
-                tbObat.setValueAt(Romberg.getText(),tbObat.getSelectedRow(),93);
-                tbObat.setValueAt(Backstrength.getText(),tbObat.getSelectedRow(),94);
-                tbObat.setValueAt(AbiTanganKanan.getText(),tbObat.getSelectedRow(),95);
-                tbObat.setValueAt(AbiTanganKiri.getText(),tbObat.getSelectedRow(),96);
-                tbObat.setValueAt(AbiKakiKanan.getText(),tbObat.getSelectedRow(),97);
-                tbObat.setValueAt(AbiKakiKiri.getText(),tbObat.getSelectedRow(),98);
-                tbObat.setValueAt(Lainlain.getText(),tbObat.getSelectedRow(),99);
-                tbObat.setValueAt(Merokok.getText(),tbObat.getSelectedRow(),100);
-                tbObat.setValueAt(Alkohol.getText(),tbObat.getSelectedRow(),101);
-                tbObat.setValueAt(Kesimpulan.getText(),tbObat.getSelectedRow(),102);
-                tbObat.setValueAt(Anjuran.getText(),tbObat.getSelectedRow(),103);
-                tbObat.setValueAt(KdDokter.getText(),tbObat.getSelectedRow(),104);
-                tbObat.setValueAt(NmDokter.getText(),tbObat.getSelectedRow(),105);
+                tbObat.setValueAt(Lainlain.getText(),tbObat.getSelectedRow(),92);
+                tbObat.setValueAt(Merokok.getText(),tbObat.getSelectedRow(),93);
+                tbObat.setValueAt(Alkohol.getText(),tbObat.getSelectedRow(),94);
+                tbObat.setValueAt(Merokok1.getText(),tbObat.getSelectedRow(),95);
+                tbObat.setValueAt(Alkohol1.getText(),tbObat.getSelectedRow(),96);
+                tbObat.setValueAt(Kesimpulan.getText(),tbObat.getSelectedRow(),97);
+                tbObat.setValueAt(Anjuran.getText(),tbObat.getSelectedRow(),98);
+                tbObat.setValueAt(KdDokter.getText(),tbObat.getSelectedRow(),99);
+                tbObat.setValueAt(NmDokter.getText(),tbObat.getSelectedRow(),100);
                 emptTeks();
                 TabRawat.setSelectedIndex(1);
         }
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("penilaian_mcu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",101,new String[]{
-                TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Informasi.getSelectedItem().toString(),RiwayatPenyakitSekarang.getText(),RiwayatPenyakitKeluarga.getText(), 
-                RiwayatPenyakitDahulu.getText(),RiwayatAlergiMakanan.getText(),KeadaanUmum.getSelectedItem().toString(),Kesadaran.getSelectedItem().toString(),TD.getText(),Nadi.getText(),RR.getText(),TB.getText(),BB.getText(),Suhu.getText(),IMT.getText(),KlasifikasiIMT.getText(),
-                LP.getText(),RisikoLP.getText(),Submandibula.getSelectedItem().toString(),Axila.getSelectedItem().toString(),Supraklavikula.getSelectedItem().toString(),Leher.getSelectedItem().toString(),Inguinal.getSelectedItem().toString(),Oedema.getSelectedItem().toString(),
-                NyeriTekanSinusFrontalis.getSelectedItem().toString(),NyeriTekananSinusMaxilaris.getSelectedItem().toString(),Rambut.getText(),Palpebra.getSelectedItem().toString(),Sklera.getSelectedItem().toString(),Cornea.getSelectedItem().toString(),
-                TestButaWarna.getSelectedItem().toString(),Konjungtiva.getSelectedItem().toString(),Lensa.getSelectedItem().toString(),Pupil.getSelectedItem().toString(),MenggunakanKacamata.getSelectedItem().toString(),Visus.getText(),LuasLapangPandang.getSelectedItem().toString(),
-                KeteranganLuasLapangPandang.getText(),LubangTelinga.getSelectedItem().toString(),DaunTelinga.getSelectedItem().toString(),SelaputPendengaran.getSelectedItem().toString(),NyeriMastoideus.getSelectedItem().toString(),SeptumNasi.getSelectedItem().toString(),
-                LubangHidung.getSelectedItem().toString(),Sinus.getSelectedItem().toString(),Bibir.getSelectedItem().toString(),Gusi.getSelectedItem().toString(),Gigi.getSelectedItem().toString(),Caries.getSelectedItem().toString(),Lidah.getSelectedItem().toString(),
-                Faring.getSelectedItem().toString(),Tonsil.getSelectedItem().toString(),KelenjarLimfe.getSelectedItem().toString(),KelenjarGondok.getSelectedItem().toString(),GerakanDada.getSelectedItem().toString(),VocalFremitus.getSelectedItem().toString(),
-                PerkusiDada.getSelectedItem().toString(),BunyiNapas.getSelectedItem().toString(),BunyiTambahan.getSelectedItem().toString(),IctusCordis.getSelectedItem().toString(),BunyiJantung.getSelectedItem().toString(),Batas.getSelectedItem().toString(),Mamae.getSelectedItem().toString(),
-                KeteranganMamae.getText(),Inspeksi.getSelectedItem().toString(),Palpasi.getSelectedItem().toString(),Hepar.getSelectedItem().toString(),PerkusiAbdomen.getSelectedItem().toString(),Auskultasi.getSelectedItem().toString(),Limpa.getSelectedItem().toString(),
-                NyeriKtok.getSelectedItem().toString(),Scoliosis.getSelectedItem().toString(),Kulit.getSelectedItem().toString(),PenyakitKulit.getText(),ExtremitasAtas.getSelectedItem().toString(),KetExtremitasAtas.getText(),ExtremitasBawah.getSelectedItem().toString(),
-                KetExtremitasBawah.getText(),AreaGenitalia.getSelectedItem().toString(),KeteranganAreaGenitalia.getText(),Anus.getSelectedItem().toString(),KeteranganAnus.getText(),PemeriksaanLaboratorium.getText(),RongsenThorax.getText(),EKG.getText(),Spirometri.getText(),
-                Audiometri.getText(),Treadmill.getText(),Romberg.getText(),Backstrength.getText(),AbiTanganKanan.getText(),AbiTanganKiri.getText(),AbiKakiKanan.getText(),AbiKakiKiri.getText(),Lainlain.getText(),Merokok.getText(),Alkohol.getText(),Kesimpulan.getText(),Anjuran.getText()
+//        if(Sequel.menyimpantf("penilaian_mcu","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",89,new String[]{
+//                TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Informasi.getSelectedItem().toString(),RiwayatPenyakitSekarang.getText(),RiwayatPenyakitKeluarga.getText(), 
+//                RiwayatPenyakitDahulu.getText(),RiwayatAlergiMakanan.getText(),KeadaanUmum.getSelectedItem().toString(),Kesadaran.getSelectedItem().toString(),TD.getText(),Nadi.getText(),RR.getText(),TB.getText(),BB.getText(),Suhu.getText(),IMT.getText(),KlasifikasiIMT.getText(),
+//                LP.getText(),RisikoLP.getText(),Submandibula.getSelectedItem().toString(),Axila.getSelectedItem().toString(),Supraklavikula.getSelectedItem().toString(),Leher.getSelectedItem().toString(),Inguinal.getSelectedItem().toString(),Oedema.getSelectedItem().toString(),
+//                NyeriTekanSinusFrontalis.getSelectedItem().toString(),NyeriTekananSinusMaxilaris.getSelectedItem().toString(),Rambut.getText(),Palpebra.getSelectedItem().toString(),Sklera.getSelectedItem().toString(),Cornea.getSelectedItem().toString(),
+//                TestButaWarna.getSelectedItem().toString(),Konjungtiva.getSelectedItem().toString(),Lensa.getSelectedItem().toString(),Pupil.getSelectedItem().toString(),MenggunakanKacamata.getSelectedItem().toString(),Visus.getText(),LuasLapangPandang.getSelectedItem().toString(),
+//                KeteranganLuasLapangPandang.getText(),LubangTelinga.getSelectedItem().toString(),DaunTelinga.getSelectedItem().toString(),SelaputPendengaran.getSelectedItem().toString(),NyeriMastoideus.getSelectedItem().toString(),SeptumNasi.getSelectedItem().toString(),
+//                LubangHidung.getSelectedItem().toString(),Sinus.getSelectedItem().toString(),Bibir.getSelectedItem().toString(),Gusi.getSelectedItem().toString(),Gigi.getSelectedItem().toString(),Caries.getSelectedItem().toString(),Lidah.getSelectedItem().toString(),
+//                Faring.getSelectedItem().toString(),Tonsil.getSelectedItem().toString(),KelenjarLimfe.getSelectedItem().toString(),KelenjarGondok.getSelectedItem().toString(),GerakanDada.getSelectedItem().toString(),VocalFremitus.getSelectedItem().toString(),
+//                PerkusiDada.getSelectedItem().toString(),BunyiNapas.getSelectedItem().toString(),BunyiTambahan.getSelectedItem().toString(),IctusCordis.getSelectedItem().toString(),BunyiJantung.getSelectedItem().toString(),Batas.getSelectedItem().toString(),Mamae.getSelectedItem().toString(),
+//                KeteranganMamae.getText(),Inspeksi.getSelectedItem().toString(),Palpasi.getSelectedItem().toString(),Hepar.getSelectedItem().toString(),PerkusiAbdomen.getSelectedItem().toString(),Auskultasi.getSelectedItem().toString(),Limpa.getSelectedItem().toString(),
+//                NyeriKtok.getSelectedItem().toString(),Scoliosis.getSelectedItem().toString(),Kulit.getSelectedItem().toString(),PenyakitKulit.getText(),ExtremitasAtas.getSelectedItem().toString(),KetExtremitasAtas.getText(),ExtremitasBawah.getSelectedItem().toString(),
+//                KetExtremitasBawah.getText(),AreaGenitalia.getSelectedItem().toString(),KeteranganAreaGenitalia.getText(),Anus.getSelectedItem().toString(),KeteranganAnus.getText(),PemeriksaanLaboratorium.getText(),RongsenThorax.getText(),EKG.getText(),Spirometri.getText(),
+//                Audiometri.getText(),Lainlain.getText(),Merokok.getText(),Merokok1.getText(),Alkohol.getText(),Alkohol1.getText(),Kesimpulan.getText(),Anjuran.getText()
+            if(Sequel.menyimpantf(
+        "penilaian_mcu",
+        "?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?",
+        "No.Rawat",
+        96,
+        new String[]{
+            TNoRw.getText(),                                             // 1  no_rawat
+            Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19), // 2 tanggal
+            KdDokter.getText(),                                          // 3  kd_dokter
+            Informasi.getSelectedItem().toString(),                      // 4  informasi
+            RiwayatPenyakitSekarang.getText(),                           // 5  rps
+            RiwayatPenyakitKeluarga.getText(),                           // 6  rpk
+            RiwayatPenyakitDahulu.getText(),                             // 7  rpd
+            RiwayatAlergiMakanan.getText(),                              // 8  alergi
+            KeadaanUmum.getSelectedItem().toString(),                    // 9  keadaan
+            Kesadaran.getSelectedItem().toString(),                      // 10 kesadaran
+            TD.getText(),                                                // 11 td
+            Nadi.getText(),                                              // 12 nadi
+            RR.getText(),                                                // 13 rr
+            TB.getText(),                                                // 14 tb
+            BB.getText(),                                                // 15 bb
+            Suhu.getText(),                                              // 16 suhu
+            IMT.getText(),                                               // 17 bmi
+            KlasifikasiIMT.getText(),                                    // 18 klasifikasi_bmi
+            LP.getText(),                                                // 19 lingkar_pinggang
+            RisikoLP.getText(),                                          // 20 risiko_lingkar_pinggang
+            Submandibula.getSelectedItem().toString(),                   // 21
+            Axila.getSelectedItem().toString(),                          // 22
+            Supraklavikula.getSelectedItem().toString(),                 // 23
+            Leher.getSelectedItem().toString(),                          // 24
+            Inguinal.getSelectedItem().toString(),                       // 25
+            Oedema.getSelectedItem().toString(),                         // 26
+            NyeriTekanSinusFrontalis.getSelectedItem().toString(),       // 27 sinus_frontalis
+            NyeriTekananSinusMaxilaris.getSelectedItem().toString(),     // 28 sinus_maxilaris
+            Rambut.getText(),                                            // 29
+            Palpebra.getSelectedItem().toString(),                       // 30
+            Sklera.getSelectedItem().toString(),                         // 31
+            Cornea.getSelectedItem().toString(),                         // 32
+            TestButaWarna.getSelectedItem().toString(),                  // 33
+            Konjungtiva.getSelectedItem().toString(),                    // 34
+            Lensa.getSelectedItem().toString(),                          // 35
+            Pupil.getSelectedItem().toString(),                          // 36
+            MenggunakanKacamata.getSelectedItem().toString(),            // 37
+            Visus.getText(),                                             // 38
+            LuasLapangPandang.getSelectedItem().toString(),              // 39
+            KeteranganLuasLapangPandang.getText(),                       // 40
+            LubangTelinga.getSelectedItem().toString(),                  // 41
+            DaunTelinga.getSelectedItem().toString(),                    // 42
+            SelaputPendengaran.getSelectedItem().toString(),             // 43
+            NyeriMastoideus.getSelectedItem().toString(),                // 44 proc_mastoideus
+            SeptumNasi.getSelectedItem().toString(),                     // 45
+            LubangHidung.getSelectedItem().toString(),                   // 46
+            Sinus.getSelectedItem().toString(),                          // 47
+            Bibir.getSelectedItem().toString(),                          // 48
+            Gusi.getSelectedItem().toString(),                           // 49
+            Gigi.getSelectedItem().toString(),                           // 50
+            Caries.getSelectedItem().toString(),                         // 51
+            Lidah.getSelectedItem().toString(),                          // 52
+            Faring.getSelectedItem().toString(),                         // 53
+            Tonsil.getSelectedItem().toString(),                         // 54
+            KelenjarLimfe.getSelectedItem().toString(),                  // 55
+            KelenjarGondok.getSelectedItem().toString(),                 // 56
+            GerakanDada.getSelectedItem().toString(),                    // 57
+            VocalFremitus.getSelectedItem().toString(),                  // 58
+            PerkusiDada.getSelectedItem().toString(),                    // 59
+            BunyiNapas.getSelectedItem().toString(),                     // 60
+            BunyiTambahan.getSelectedItem().toString(),                  // 61
+            IctusCordis.getSelectedItem().toString(),                    // 62
+            BunyiJantung.getSelectedItem().toString(),                   // 63
+            Batas.getSelectedItem().toString(),                          // 64
+            Mamae.getSelectedItem().toString(),                          // 65
+            KeteranganMamae.getText(),                                   // 66
+            Inspeksi.getSelectedItem().toString(),                       // 67
+            Palpasi.getSelectedItem().toString(),                        // 68
+            Hepar.getSelectedItem().toString(),                          // 69
+            PerkusiAbdomen.getSelectedItem().toString(),                 // 70
+            Auskultasi.getSelectedItem().toString(),                     // 71
+            Limpa.getSelectedItem().toString(),                          // 72
+            NyeriKtok.getSelectedItem().toString(),                      // 73 costovertebral
+            Scoliosis.getSelectedItem().toString(),                      // 74
+            Kulit.getSelectedItem().toString(),                          // 75 kondisi_kulit
+            PenyakitKulit.getText(),                                     // 76
+            ExtremitasAtas.getSelectedItem().toString(),                 // 77
+            KetExtremitasAtas.getText(),                                 // 78
+            ExtremitasBawah.getSelectedItem().toString(),                // 79
+            KetExtremitasBawah.getText(),                                // 80
+            AreaGenitalia.getSelectedItem().toString(),                  // 81
+            KeteranganAreaGenitalia.getText(),                           // 82
+            Anus.getSelectedItem().toString(),                           // 83 anus_perianal
+            KeteranganAnus.getText(),                                    // 84
+            PemeriksaanLaboratorium.getText(),                           // 85 laborat
+            RongsenThorax.getText(),                                     // 86 radiologi
+            EKG.getText(),                                               // 87
+            Spirometri.getText(),                                        // 88
+            Audiometri.getText(),                                        // 89
+            Lainlain.getText(),                                          // 90
+            Merokok.getText(),                                           // 91
+            Alkohol.getText(),                                           // 92
+            Merokok1.getText(),                                            // 93 obatan
+            Alkohol1.getText(),                                          // 94 olahraga
+            Kesimpulan.getText(),                                        // 95 kesimpulan
+            Anjuran.getText()                                            // 96 anjuran
             })==true){
             tabMode.addRow(new Object[]{
                 TNoRw.getText(),TNoRM.getText(),TPasien.getText(),Jk.getText(),TglLahir.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Informasi.getSelectedItem().toString(),RiwayatPenyakitSekarang.getText(),RiwayatPenyakitKeluarga.getText(), 
@@ -5545,7 +5445,7 @@ public final class RMMCU extends javax.swing.JDialog {
                 KeteranganMamae.getText(),Inspeksi.getSelectedItem().toString(),Palpasi.getSelectedItem().toString(),Hepar.getSelectedItem().toString(),PerkusiAbdomen.getSelectedItem().toString(),Auskultasi.getSelectedItem().toString(),Limpa.getSelectedItem().toString(),
                 NyeriKtok.getSelectedItem().toString(),Scoliosis.getSelectedItem().toString(),Kulit.getSelectedItem().toString(),PenyakitKulit.getText(),ExtremitasAtas.getSelectedItem().toString(),KetExtremitasAtas.getText(),ExtremitasBawah.getSelectedItem().toString(),
                 KetExtremitasBawah.getText(),AreaGenitalia.getSelectedItem().toString(),KeteranganAreaGenitalia.getText(),Anus.getSelectedItem().toString(),KeteranganAnus.getText(),PemeriksaanLaboratorium.getText(),RongsenThorax.getText(),EKG.getText(),Spirometri.getText(),
-                Audiometri.getText(),Treadmill.getText(),Romberg.getText(),Backstrength.getText(),AbiTanganKanan.getText(),AbiTanganKiri.getText(),AbiKakiKanan.getText(),AbiKakiKiri.getText(),Lainlain.getText(),Merokok.getText(),Alkohol.getText(),Kesimpulan.getText(),Anjuran.getText(),
+                Audiometri.getText(),Lainlain.getText(),Merokok.getText(),Alkohol.getText(),Merokok1.getText(),Alkohol1.getText(),Kesimpulan.getText(),Anjuran.getText(),
                 KdDokter.getText(),NmDokter.getText()
             });
             LCount.setText(""+tabMode.getRowCount());

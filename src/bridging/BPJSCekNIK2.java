@@ -37,10 +37,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import javax.swing.JOptionPane;
-import javax.swing.SwingUtilities;
 import keuangan.DlgKamar;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -94,8 +91,6 @@ public final class BPJSCekNIK2 extends javax.swing.JDialog {
     private int day = cal.get(Calendar.DAY_OF_WEEK);
     private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     private Date parsedDate;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private volatile boolean ceksukses = false;
     
 
     /** Creates new form DlgKamar
@@ -3999,7 +3994,7 @@ public final class BPJSCekNIK2 extends javax.swing.JDialog {
         if(TNik.getText().trim().equals("")){
             JOptionPane.showMessageDialog(null,"NIK masih kosong..!!");
         }else{
-            runBackground(() ->tampil(TNik.getText().trim()));
+            tampil(TNik.getText().trim());
         }
             
         this.setCursor(Cursor.getDefaultCursor());
@@ -4996,7 +4991,7 @@ public final class BPJSCekNIK2 extends javax.swing.JDialog {
             kamar.load();
             kamar.isCek();
             kamar.emptTeks();
-            kamar.tampil2();
+            kamar.tampil();
             kamar.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             kamar.setLocationRelativeTo(internalFrame1);
             kamar.setVisible(true);
@@ -7435,7 +7430,7 @@ public final class BPJSCekNIK2 extends javax.swing.JDialog {
     public void SetNoKTP(String NoKTP){
         emptTeks();
         TNik.setText(NoKTP);
-        runBackground(() ->tampil(NoKTP));
+        tampil(NoKTP);
         empt=true;
     }
     
@@ -7632,23 +7627,5 @@ public final class BPJSCekNIK2 extends javax.swing.JDialog {
             }
         }
         return statusantrean;
-    }
-    
-    private void runBackground(Runnable task) {
-        if (ceksukses) return;
-        ceksukses = true;
-
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        executor.submit(() -> {
-            try {
-                task.run();
-            } finally {
-                ceksukses = false;
-                SwingUtilities.invokeLater(() -> {
-                    this.setCursor(Cursor.getDefaultCursor());
-                });
-            }
-        });
     }
 }

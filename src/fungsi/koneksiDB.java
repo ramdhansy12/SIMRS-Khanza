@@ -188,6 +188,46 @@ public class koneksiDB {
         return var;
     }
     
+        public static String HOSTWAWEB() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = EnkripsiAES.decrypt(prop.getProperty("HOSTWAWEB"));
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String PORTWEBWA() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = EnkripsiAES.decrypt(prop.getProperty("PORTWEBWA"));
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String NOTIFWAPASIEN() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("NOTIFWAPASIEN");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String FOLDERFILEWA() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("FOLDERFILEWA");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
     public static String ANTRIAN(){
         try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
             prop.loadFromXML(fis);

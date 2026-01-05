@@ -138,7 +138,7 @@ inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dok
 				<textElement textAlignment="Left">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 				</textElement>
-				<text><![CDATA[Taksiran kelahiran tgl.]]></text>
+				<text><![CDATA[Sampai dengan tgl.]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="142" y="336" width="10" height="15" uuid="a1bb1488-f9db-4ef5-adaf-3797de9b8b58">
@@ -151,7 +151,7 @@ inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dok
 			</staticText>
 			<textField>
 				<reportElement x="74" y="23" width="306" height="14" uuid="e613edb2-5207-460c-9fc8-5e0764f8f9e8"/>
-				<textElement textAlignment="Left">
+				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
@@ -159,16 +159,16 @@ inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dok
 			</textField>
 			<textField>
 				<reportElement x="72" y="2" width="307" height="17" uuid="7e624204-96ab-410d-87cf-09a15120aebe"/>
-				<textElement textAlignment="Left">
+				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="14" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="72" y="53" width="307" height="17" uuid="46f8c66b-1826-42e0-b853-90e4a0ca06d1"/>
-				<textElement textAlignment="Left">
-					<font fontName="Tahoma" size="10"/>
+				<reportElement x="72" y="54" width="307" height="17" uuid="46f8c66b-1826-42e0-b853-90e4a0ca06d1"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
@@ -185,7 +185,7 @@ inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join dok
 			</line>
 			<textField>
 				<reportElement x="74" y="39" width="306" height="12" uuid="6f1209a1-86ef-4cd2-8dee-f9802742a87f"/>
-				<textElement textAlignment="Left">
+				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="8"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.5.1  -->
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5ff04fed-1901-49cc-8960-2a118f330a28">
 	<property name="ireport.zoom" value="1.5"/>
 	<property name="ireport.x" value="22"/>
@@ -16,6 +16,7 @@
 	<parameter name="logo" class="java.io.InputStream"/>
 	<parameter name="nosakit" class="java.lang.String"/>
 	<parameter name="finger" class="java.lang.String"/>
+	<parameter name="namadokterdpjp" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[select reg_periksa.no_rawat,dokter.nm_dokter,pasien.keluarga,pasien.namakeluarga,pasien.tgl_lahir,pasien.jk,
  pasien.nm_pasien,pasien.jk,pasien.umur,pasien.pekerjaan,pasien.alamat
@@ -56,7 +57,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="555" splitType="Stretch">
+		<band height="327" splitType="Stretch">
 			<textField>
 				<reportElement x="4" y="14" width="393" height="14" uuid="3e4ef2fd-39fd-418e-b3ff-c4d291dc1836"/>
 				<textElement textAlignment="Center">
@@ -112,14 +113,6 @@
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[Nama Pasien]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="241" y="315" width="156" height="12" uuid="38074475-d1d6-4bbe-8300-df5faa3673b3"/>
-				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="9"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[(                                                     )]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="5" y="86" width="164" height="12" uuid="18c9ba80-9b2e-4b59-83b2-dd89e41445f2"/>
@@ -199,7 +192,7 @@
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nm_dokter}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{namadokterdpjp}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="96" y="110" width="301" height="12" uuid="c5aa5a53-12c8-4703-bf5f-50d18249b14f"/>
@@ -298,21 +291,13 @@
 				<text><![CDATA[Demikian untuk menjadi periksa dan guna seperlunya.]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="249" y="315" width="139" height="12" uuid="60a7e5d0-089c-4517-940b-3d9677214dfe"/>
+				<reportElement x="249" y="312" width="139" height="14" uuid="60a7e5d0-089c-4517-940b-3d9677214dfe"/>
 				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nm_dokter}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{namadokterdpjp}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="5" y="315" width="205" height="12" uuid="5e3206c6-7af0-414b-8add-6880d2192182"/>
-				<textElement>
-					<font fontName="Tahoma" size="7"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[*) Coret yang tidak perlu]]></text>
-			</staticText>
 			<image scaleImage="FillFrame" onErrorType="Blank">
 				<reportElement x="4" y="1" width="48" height="45" uuid="a25f4727-9311-4489-861f-b43a1c453546"/>
 				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
@@ -355,7 +340,7 @@
 				<textFieldExpression><![CDATA["No. "+$P{nosakit}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement x="242" y="248" width="155" height="67" isRemoveLineWhenBlank="true" uuid="d280f4d2-b793-4241-a7ae-2cd8b529d9a9">
+				<reportElement x="242" y="247" width="154" height="66" isRemoveLineWhenBlank="true" uuid="d280f4d2-b793-4241-a7ae-2cd8b529d9a9">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">

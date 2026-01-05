@@ -50,13 +50,15 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
 import java.sql.PreparedStatement;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.ZoneId;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
 import javax.swing.text.Document;
@@ -5953,7 +5955,7 @@ private void ppKelahiranBayiActionPerformed(java.awt.event.ActionEvent evt) {//G
             DlgIKBBayi resume=new DlgIKBBayi(null,false);
             resume.setNoRM(TNo.getText(),TNm.getText(),NmIbu.getText(),Alamat.getText()+", "+Kelurahan.getText()+", "+Kecamatan.getText()+", "+Kabupaten.getText(),CmbJk.getSelectedItem().toString(),
                     TUmurTh.getText()+" Th "+TUmurBl.getText()+" Bl "+TUmurHr.getText()+" Hr",DTPLahir.getDate(),DTPDaftar.getDate());
-            resume.tampil2();
+            resume.tampil();
             resume.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
             resume.setLocationRelativeTo(internalFrame1);
             resume.setVisible(true);
@@ -8946,11 +8948,11 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
     private widget.Table tbPasien3;
     // End of variables declaration//GEN-END:variables
     
-    private void tampil() {    
+    private synchronized void tampil() {    
         if(ceksukses==false){
             ceksukses=true;
             Valid.tabelKosong(tabMode);
-            new SwingWorker<Void, Object[]>() {
+            new SwingWorker<Void, Void>() {
                 @Override
                 protected Void doInBackground() {
                     try{
@@ -9094,7 +9096,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                                     rs.getString("kecamatanpj"),rs.getString("kabupatenpj"),rs.getString("propinsipj")
                                 }; 
                                 z++;
-                                publish(row);
+                                SwingUtilities.invokeLater(() -> tabMode.addRow(row));
                             }         
                         }catch(Exception e){
                             System.out.println("Notifikasi : "+e);
@@ -9112,13 +9114,6 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     } 
                     return null;
                 }
-                
-                @Override
-                protected void process(List<Object[]> data) {
-                    for (Object[] row : data) {
-                        tabMode.addRow(row);
-                    }
-                }
 
                 @Override
                 protected void done() {
@@ -9129,11 +9124,11 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         }
     }
     
-    private void tampiltni() {     
+    private synchronized void tampiltni() {     
         if(ceksukses==false){
             ceksukses=true;
             Valid.tabelKosong(tabMode2);
-            new SwingWorker<Void, Object[]>() {
+            new SwingWorker<Void, Void>() {
                 @Override
                 protected Void doInBackground() {
                     try{              
@@ -9306,7 +9301,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                                     rs.getString("nip"),rs.getString("email"),rs.getString("cacat_fisik"),rs.getString("nama_cacat")
                                 };
                                 z++;
-                                publish(row);
+                                SwingUtilities.invokeLater(() -> tabMode2.addRow(row));
                             }         
                         }catch(Exception e){
                             System.out.println("Notifikasi : "+e);
@@ -9324,13 +9319,6 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                     } 
                     return null;
                 }
-                
-                @Override
-                protected void process(List<Object[]> data) {
-                    for (Object[] row : data) {
-                        tabMode2.addRow(row);
-                    }
-                }
 
                 @Override
                 protected void done() {
@@ -9342,11 +9330,11 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
         }  
     }
     
-    private void tampilpolri() {  
+    private synchronized void tampilpolri() {  
         if(ceksukses==false){
             ceksukses=true;
             Valid.tabelKosong(tabMode3);
-            new SwingWorker<Void, Object[]>() {
+            new SwingWorker<Void, Void>() {
                 @Override
                 protected Void doInBackground() {
                     try{             
@@ -9522,7 +9510,7 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                                     rs.getString("nip"),rs.getString("email"),rs.getString("cacat_fisik"),rs.getString("nama_cacat")
                                 };  
                                 z++;
-                                publish(row);
+                                SwingUtilities.invokeLater(() -> tabMode.addRow(row));
                             }         
                         }catch(Exception e){
                             System.out.println("Notifikasi : "+e);
@@ -9539,13 +9527,6 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                         System.out.println(e);
                     } 
                     return null;
-                }
-                
-                @Override
-                protected void process(List<Object[]> data) {
-                    for (Object[] row : data) {
-                        tabMode3.addRow(row);
-                    }
                 }
 
                 @Override
@@ -10102,5 +10083,9 @@ private void KabupatenMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:eve
                 System.out.println("Notif : "+e);
             } 
         }
+    }
+
+    public boolean GeneralConsentSatuSehat(String string) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }
